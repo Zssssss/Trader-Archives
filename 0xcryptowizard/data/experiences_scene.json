@@ -1,0 +1,41 @@
+{
+ "slug": "0xcryptowizard",
+ "n": 2,
+ "notes": [
+  {
+   "scope": "scene:liquidation",
+   "scenario": "liquidation",
+   "scenario_name": "插针与连环清算",
+   "focus": null,
+   "trigger": "遇到「插针与连环清算」这类事件",
+   "action": "未提及具体标的→0杠杆只做现货；龙头标的（未提及具体名）→只干龙头；杠杆合约与山寨追空→回避",
+   "boundary": "他只说'这种行情只能0杠杆做现货'，即市场以假突破、拉单边清算杠杆、做市商收割残存流动性为特征时才成立；若波动与流动性回归正常，则此保守前提不再必要。但片段未给出具体价格/时间条件",
+   "cite_keys": [
+    "0xcryptowizard::MM-01",
+    "0xcryptowizard::#t-11",
+    "0xcryptowizard::#art-05-1"
+   ],
+   "cite_verified": true,
+   "built_at": 1796249440,
+   "card_version": "307726c13b27"
+  },
+  {
+   "scope": "scene:etf",
+   "scenario": "etf",
+   "scenario_name": "ETF / 机构进场",
+   "focus": null,
+   "trigger": "遇到「ETF / 机构进场」这类事件",
+   "action": "BTC→相对减配；ETH→偏多ETH/BTC；ZAMA→持有观察",
+   "boundary": "失效条件",
+   "cite_keys": [
+    "0xcryptowizard::#t-14",
+    "0xcryptowizard::MM-03",
+    "0xcryptowizard::#t-10"
+   ],
+   "cite_verified": true,
+   "built_at": 1796247526,
+   "card_version": "f63d298922b1"
+  }
+ ],
+ "built_at": 1796250312
+}

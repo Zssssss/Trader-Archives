@@ -1,0 +1,146 @@
+{
+ "schema": 3,
+ "version": "283e9283553f",
+ "as_of": null,
+ "focus": null,
+ "corpus": {
+  "n_docs": 3229,
+  "date_from": "2017-10-26",
+  "date_to": "2026-09-24"
+ },
+ "scenario": "etf",
+ "scenario_name": "ETF / 机构进场",
+ "slug": "agintender",
+ "name": "agintender",
+ "handle": "@agintender",
+ "situation": [
+  {
+   "label": "市场本质",
+   "text": "他把ETF与机构进场视为定向流动性，而非无差别山寨行情。（2025-12-12 #art-62）"
+  },
+  {
+   "label": "资金流向",
+   "text": "他判断机构资金会走现货ETF、合规稳定币和代币化基金。（2025-12-12 #art-62）"
+  },
+  {
+   "label": "动手前核实",
+   "text": "他明确区分ETF与DAT，不把两类产品结构混同。（2025-09-16 #t-09）"
+  }
+ ],
+ "watch": [
+  {
+   "item": "ETF持资规模",
+   "why": "现货BTC ETF的AUM扩张是他判断机构FOMO的重要依据。"
+  },
+  {
+   "item": "ETF与DAT结构",
+   "why": "他明确质疑把ETF与DAT混为一谈，需分别识别。"
+  },
+  {
+   "item": "稳定币监管许可",
+   "why": "GENIUS与MiCA决定合规通道的准入与资金承接。"
+  },
+  {
+   "item": "标的原有市场深度",
+   "why": "期权、借贷、ETF和做市网络反映机构市场的成熟度。"
+  }
+ ],
+ "targets": [],
+ "invalidation": {
+  "text": "（他的资料里没有明确讲过失效条件）",
+  "verified": false,
+  "reason": "资料中未提及失效条件",
+  "display_only": true
+ },
+ "exp_refs": [],
+ "exp_candidates": [],
+ "gaps": "",
+ "evidence_count": 12,
+ "evidence": [
+  {
+   "date": "2025-12-12",
+   "anchor": "#art-62",
+   "title": "[潮汕钱庄、灰黑金与地缘商业史] 走私丁香、垄断面粉到Indomie制霸世界：福建小伙逆风翻盘的 “子弹时间” · 三、 范式重构：Web3语境下的“陈弼臣时刻”",
+   "text": "机构通道的排他性： 与2021年的散户牛市不同，2026年的流动性注入将具有高度的定向性。资金会通过合规管道——即现货ETF、合规稳定币（USDC, PYUSD）以及代币化基金（BUIDL）——流入市场，而非无差别地流入山寨币。\n3.2 监管健全：“围墙花园”的法律基石\n2026年，监管不再是悬在头顶的达摩克利斯之剑，而是已经落地的坚实围墙。\n《GENIUS法案》： 美国确立了支付型稳定币的联邦监管框架，只有获得许可的实体才能发行。这一条款实质上构建了极高的准入门槛，确立了Circle和Paxos等合规发行商的寡头地位。\nMiCA的全面实施： 欧盟MiCA法案对资产参考代币的严格要求，使得未经许可的离岸稳定币在欧洲市场的生存空间被极度压缩。\n3.3 政商一体：美元霸权的数字延伸",
+   "score": 8.352
+  },
+  {
+   "date": "2026-09-08",
+   "anchor": "#art-04",
+   "title": "[美股 Perp、币股 DAT 与合规演进] Stock Perp 将成为小盘股未来的主力战场",
+   "text": "至于最后税务机构会怎么样设置？让我们拭目以待吧？ （细节参与：https://x.com/agintender/status/2016096621147173253?s=20）\n什么样的小盘股，才最容易被 perp “反杀”？\n把 BNC、FWDI、ONDS 和 AAOI 放到一起比较，第一个直觉就是：这跟市值无关。",
+   "score": 7.8
+  },
+  {
+   "date": "2025-09-16",
+   "anchor": "#t-09",
+   "title": "#t-09 3.2 币股 DAT 炼金术、稳定币与全球合规 · 警惕ETF泛化与Doge ETF埋伏接盘",
+   "text": "ETF感觉也要成为 WTF （被玩坏了）\n有人知道 $doge 本周四就要上 ETF了吗？\n我一个月前埋伏了… 结果就这？！\n这是ETF啊，不是DAT啊\n你们谁快来接我的盘啊",
+   "score": 7.338
+  },
+  {
+   "date": "2025-01-08",
+   "anchor": "#t-15",
+   "title": "#t-15 6.2 行业快评、热点短评与社区交锋 · 比特币ETF与机构入场",
+   "text": "3/ 📈 Bitcoin ETFs = Institutional FOMO\nSpot BTC ETFs dropped early 2024.\nAUM: $55B+ by Q2.\nBlackRock, Fidelity, ARK… TradFi’s eating BTC bags like it’s Thanksgiving.\n$200K Bitcoin is back on the table. Don’t say we didn’t warn you.",
+   "score": 7.232
+  },
+  {
+   "date": "2026-09-08",
+   "anchor": "#art-04",
+   "title": "[美股 Perp、币股 DAT 与合规演进] Stock Perp 将成为小盘股未来的主力战场",
+   "text": "于是 Bitget、OKX、Binance、Bybit 很快都上线了 AAOI perp。现在 AAOI perp 已经分布在二十多家 crypto venue。可 9 月 8 日，AAOI perp 过去 24 小时成交约 4270 万美元，OI 约 2870 万美元，同期正股成交额却达到约 7.36 亿美元。Perp/spot 只有约 0.06 倍。\n为什么？还是因为传统金融没有缺席。AAOI 本身有活跃的现货和期权市场，单一到期月份就有数万张 option open interest。对这种股票，crypto 不是在填洞，而是在成熟市场旁边再摆一张桌子。\n这就给 stock perp 的未来划出了一条边界：传统金融越懒得为某只股票建设衍生品基础设施，perp 的价值越大；传统金融已经把 options、borrow、ETF 和做市网络铺好的股票，perp 就只能靠 24/7、stablecoin collateral 和 crypto 用户群去抢外围交易量。",
+   "score": 5.798
+  },
+  {
+   "date": "2026-06-23",
+   "anchor": "#art-20",
+   "title": "[美股 Perp、币股 DAT 与合规演进] 没有收盘钟以后，ICE 为什么需要 OKX？ · 七、真正重要的不是 token，而是抵押品",
+   "text": "很多人谈 tokenized equities 时，只盯着“股票上链”，其实反而看浅了。如果一只 tokenized stock 只是普通美股的影子，流动性不如原市场，权利结构更复杂，监管风险更高，那用户为什么不用 Robinhood、Interactive Brokers 或本地券商？\n股票上链本身不是一个足够大的故事。真正有价值的，不是 token，而是抵押品。\n传统金融有全世界最好的资产：美股、美债、ETF、期货、商品、利率、外汇、指数。Crypto 有一套更高效的账户结构：7×24、全球用户、钱包、稳定币、统一保证金、实时风控、低门槛交易。如果 OKXICE 只是让用户买 tokenized stock，它的天花板不高。真正大的问题是：传统金融资产能不能进入 crypto 式账户体系，成为可交易、可抵押、可风控、可监管的资产？",
+   "score": 5.713
+  },
+  {
+   "date": "2025-03-31",
+   "anchor": "#t-07",
+   "title": "#t-07 2.3 交易所格局、真实数据与平台币观察",
+   "text": "首先海外负责人是to b和to g，而是不to c，所以对于一般交易员/散户的存在感不强。\n其次你很少看到所谓的listing manager出来晃悠，要原因是：合规，次要原因是没有必要\n1. 他们不能跟项目方走的太近，要不然就会发生xxx跟xxx见面，所以xxx上币\ncb和upbit最怕的不是上错币，而是被监管机构认为有猫腻/勾结/贿赂\n2.他们躺着就能赚钱，第一步是怎么不犯错，第二步才是怎么扩张",
+   "score": 5.687
+  },
+  {
+   "date": "2026-06-23",
+   "anchor": "#art-20",
+   "title": "[美股 Perp、币股 DAT 与合规演进] 没有收盘钟以后，ICE 为什么需要 OKX？ · 三、ICE 真正卖的不是交易，而是确定性",
+   "text": "ICE 的护城河就在这些问题里。它不是最会做零售 app 的公司，不是最懂 meme 的公司，也不是最会用 crypto 语言讲故事的公司。它最擅长的，是把风险关进一套制度里，把原本不能被大机构放心使用的市场，改造成可以被大机构使用的市场。\n这也是为什么 OKXICE 不能只被理解成“ICE 要做一个 crypto app”。ICE 不缺 app。它真正感兴趣的是：crypto 这个已经跑出交易量、用户、杠杆、稳定币、钱包和全球流动性的市场，能不能进入一个更可监管、更可风控、更可清算的阶段。\n这个问题正好打到 ICE 的老本行，也正好超出了 ICE 原有老本行的边界。",
+   "score": 5.478
+  },
+  {
+   "date": "2025-12-27",
+   "anchor": "#t-09",
+   "title": "#t-09 3.2 币股 DAT 炼金术、稳定币与全球合规",
+   "text": "😂 感觉假设不把这些事件发生的事件跟价格走势图/图表放在一起，大家就不太能直观的感受到这些事件起到的积极意义\n随便举个例子\nSec 诉 Ripple关于XRP是否属于证券；2025年3月Sec 放弃了上诉 - 这意味着这个判决成为了“先例”（precedent），判决里面有个比较重要的概念就是“场景区分”原则 - 销售与二级市场交易是不同的\n这个事情的影响力超乎一般人的认知，我就这么说吧，这个事情直接加速了后续n个山寨币的etf的申请；还间接让山寨币DAT成为可能\n看下大家的反馈，看看要不要把一个个的事件的意义写下来",
+   "score": 5.341
+  },
+  {
+   "date": "2025-03-30",
+   "anchor": "#t-09",
+   "title": "#t-09 3.2 币股 DAT 炼金术、稳定币与全球合规 · 支付与交易所的商业模式拆解",
+   "text": "1. 以一个payfi/payment老兵的角度，tether和payment可能还不太一样，一个是process payment，一个是资产发行方，发行资产用于交易/转账；前者赚的是手续费/通道费/汇差，后者赚的是资产发行/赎回的磨损和资产的孳息 \n2. 交易所的利润规模可能不及payment，但是利润率比payment公司好； 一个原因是两者都是手续费模式，payment的规模 > 交易规模 \n3. 还要看衍生行业- 交易能带动更多的配套行业（这些配套能通过入股的方式获得一些衍生利益），payment的参与方都是银行/大机构/协会/政府（不太可能分钱给你）\n4.隐形成本- 除非你gr一流，payment的隐形成本都是天坑",
+   "score": 5.339
+  },
+  {
+   "date": "2026-06-30",
+   "anchor": "#art-18",
+   "title": "[美股 Perp、币股 DAT 与合规演进] 合规演义：加密世界合规进化论——从 ICO 、交易所牌照到立法时代的十年（上）",
+   "text": "Chainalysis 由 Kraken 前 COO Michael Gronager 与 Jan Møller 于 2014 年在纽约创立，Jonathan Levin 后加入为联合创始人。其核心产品 Reactor（用于调查）和 KYT（Know Your Transaction，用于实时监控）目前服务全球绝大多数头部交易所和数十个国家的执法机构。2022 年 5 月公司估值 86 亿美元。\nElliptic 由 James Smith、Tom Robinson 等于 2013 年在伦敦创立，深度嵌入英国 FCA 和欧盟监管的执法基础设施。\nTRM Labs 2018 年在旧金山由 Esteban Castaño 和 Rahul Raina 创立，崛起最快——它在 BitMEX、Binance、Tornado Cash 三个标志性案件中都是 DOJ 的核心技术合作方。\n几起标志性案件背后的链上分析\n第二阶段到第四阶段的几乎每一个执法案件，背后都有这些公司的身影：",
+   "score": 5.309
+  },
+  {
+   "date": "2026-01-29",
+   "anchor": "#t-09",
+   "title": "#t-09 3.2 币股 DAT 炼金术、稳定币与全球合规 · 警惕加密税务申报带来的巨额罚单",
+   "text": "当年因为没做好kyc/cft，Binance被罚了4.3b；大家可以猜一下假设这次没做好CARF税务申报，这次会罚多少？\n2027年，各位加密富豪们一定会迎来一场加密税劫 - 我说的\n比起吃瓜，看看binance和cz怎么被锤？还不如看看这篇关于CARF的文章，\nBinance/Okx/Bybit 会不会受1011还是Cathy Wood的言论影响不知道？但是肯定受CARF//1099 DA/ DAC 8 税务的影响\n当年cz违反了kyc/cft，被判了4个月，罚了4.3b； 你们猜猜假设没帮用户做好税务申报，要罚多少？！😂 \n税务局，那可是连黑手党老大都惹不起（逃不了）的存在啊… \n多说一句，除了CARF，还有美国的1099 DA和欧洲的DAC 8申报，那些服务欧洲/美国客户的交易所/机构们，你们的内部系统…",
+   "score": 5.296
+  }
+ ],
+ "built_at": 1796249794
+}

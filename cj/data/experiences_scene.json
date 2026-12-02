@@ -1,0 +1,41 @@
+{
+ "slug": "cj",
+ "n": 2,
+ "notes": [
+  {
+   "scope": "scene:exchange",
+   "scenario": "exchange",
+   "scenario_name": "交易所暴雷",
+   "focus": null,
+   "trigger": "遇到「交易所暴雷」这类事件",
+   "action": "市场本质：他认为机构暴雷常由持续赎回提现引发挤兑，且损失会滞后暴露（2025-10-17 #t-12）；资金流向：提币暂停时，他会尝试CCTP跨链，并优先核对通道安全与到账（2025-01-19 #t-04）；动手前核实：他先辨别项目与广告真伪，再熟悉各所提币、关闭邮箱短信并用设备扫脸（2025-09-14 #t-12）（2025-04-14 #t-04）",
+   "boundary": "（他的资料里没有明确讲过失效条件）",
+   "cite_keys": [
+    "cj::MM-05",
+    "cj::#t-16",
+    "cj::#t-13"
+   ],
+   "cite_verified": true,
+   "built_at": 1796249858,
+   "card_version": "02a27a4b1a0e"
+  },
+  {
+   "scope": "scene:liquidation",
+   "scenario": "liquidation",
+   "scenario_name": "插针与连环清算",
+   "focus": null,
+   "trigger": "遇到「插针与连环清算」这类事件",
+   "action": "BTC（Backpack做多网格）→暴跌时跑做多网格；Aster（做空方向LP）→赌短期不新高，组做空向LP；新兴资产/低流动性LST/USDe类抵押→拒绝当抵押品",
+   "boundary": "若交易所（如Backpack）流动性进一步恶化到插针直接击穿组合保证金账户，而非像那次网格一样插针反赚，这套\"低杠杆+网格吃插针\"的做法即不成立；他本人已提示这波风险刚被验证（具体价格/时间点位未提及）",
+   "cite_keys": [
+    "cj::MM-05",
+    "cj::MM-02",
+    "cj::#t-01"
+   ],
+   "cite_verified": true,
+   "built_at": 1796248452,
+   "card_version": "28de1141135b"
+  }
+ ],
+ "built_at": 1796250315
+}

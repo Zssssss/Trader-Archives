@@ -1,0 +1,75 @@
+{
+ "slug": "kuigas",
+ "n": 4,
+ "notes": [
+  {
+   "scope": "scene:breakout",
+   "scenario": "breakout",
+   "scenario_name": "主升浪启动",
+   "focus": null,
+   "trigger": "遇到「主升浪启动」这类事件",
+   "action": "$APT→重点关注、持有；$LAYER（Solayer）→跟踪、小仓试；#STX→持有观察；$MOVE（Movement）→等主网上线再跟",
+   "boundary": "若链上成交量由放量转为缩量、区间筑底被跌回，或价格迟迟只有缓慢拉升、没有“加速器推背感”（无爆款应用点火），这套右侧加速的做法就不成立。",
+   "cite_keys": [
+    "kuigas::MM-03",
+    "kuigas::#t-04",
+    "kuigas::MM-01"
+   ],
+   "cite_verified": true,
+   "built_at": 1796249896,
+   "card_version": "0be282be1008"
+  },
+  {
+   "scope": "scene:liquidation",
+   "scenario": "liquidation",
+   "scenario_name": "插针与连环清算",
+   "focus": null,
+   "trigger": "遇到「插针与连环清算」这类事件",
+   "action": "USDC/USDT→低质押率借入作缓冲；ARB+OP→半仓抵押、低质押率持有；SUI/haSUI→按强平价调抵押并留Gas；AboardExchange衍生品合约→回避新增与加仓",
+   "boundary": "极端行情下，衍生品协议价格远离市场价时会触发清算爆仓",
+   "cite_keys": [
+    "kuigas::#t-06",
+    "kuigas::#t-04",
+    "kuigas::#art-05-1"
+   ],
+   "cite_verified": true,
+   "built_at": 1796248652,
+   "card_version": "2769480d6fcc"
+  },
+  {
+   "scope": "scene:etf",
+   "scenario": "etf",
+   "scenario_name": "ETF / 机构进场",
+   "focus": null,
+   "trigger": "遇到「ETF / 机构进场」这类事件",
+   "action": "市场本质：机构进场不等于普涨：强背景项目也可能维持低市值（2026-02-05 #t-06）；资金流向：资金从交易所进入ETF锁仓与RWA抵押渠道（2025-01-11 #art-07；2025-11-14 #t-04）；动手前核实：核实ETF净流入、交易所存量、链上活跃及合规落地（2025-10-08 #t-04）",
+   "boundary": "（他的资料里没有明确讲过失效条件）",
+   "cite_keys": [
+    "kuigas::#t-04",
+    "kuigas::#t-06",
+    "kuigas::#art-07-1"
+   ],
+   "cite_verified": true,
+   "built_at": 1796246379,
+   "card_version": "dd262d250a04"
+  },
+  {
+   "scope": "scene:depeg",
+   "scenario": "depeg",
+   "scenario_name": "稳定币脱锚",
+   "focus": null,
+   "trigger": "遇到「稳定币脱锚」这类事件",
+   "action": "处于脱锚的算法稳定币（UST）→不跟风割肉，先观察回锚与生态承接；稳定币收益产品（USDC/UST 池）→把闲置的U放进自动化做市产品赚年化；曾授权过USDC的合约与协议（如OnchainTrade）→回避并立即检查、清理授权；虫洞桥跨链路径（BSC→Solana→Terra）→小额分笔反复交互，单笔控制规模",
+   "boundary": "当LUNA价格下跌使套利进入死循环、LUNA市值相对UST市值不再具备承接力时，他“UST崩不了”的判断即不成立",
+   "cite_keys": [
+    "kuigas::#t-06",
+    "kuigas::#t-04",
+    "kuigas::#t-09"
+   ],
+   "cite_verified": true,
+   "built_at": 1796220065,
+   "card_version": "22d8d5402c65"
+  }
+ ],
+ "built_at": 1796250315
+}

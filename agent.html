@@ -1,0 +1,530 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>交易观点 Agent · Trader-Archives</title>
+<style>
+  :root{--bg:#FAF8F3;--card:#fff;--ink:#2C2C2A;--muted:#78716C;--line:#E7E0D3;--gold:#B4884B;--accent:#8C5A2B}
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);font-family:"Songti SC","Noto Serif SC",Georgia,serif;line-height:1.75}
+  .wrap{max-width:880px;margin:0 auto;padding:30px 20px 80px}
+  header h1{font-size:25px;margin:0 0 6px}
+  header p{margin:0;color:var(--muted);font-size:13.5px}
+  .back{display:inline-block;margin-bottom:16px;font-size:12.5px;color:var(--accent);text-decoration:none}
+  .tabs{display:flex;gap:6px;margin:20px 0 0;border-bottom:1px solid var(--line)}
+  .tab{padding:8px 16px;font-size:13.5px;color:var(--muted);cursor:pointer;border-bottom:2px solid transparent}
+  .tab.on{color:var(--accent);border-bottom-color:var(--gold);font-weight:700}
+  .panel{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px;margin-top:16px}
+  select,textarea{width:100%;border:1px solid var(--line);border-radius:10px;padding:10px 12px;
+    font-family:inherit;font-size:14.5px;background:#FFFDF8;color:var(--ink);outline:none}
+  select{margin-bottom:10px}
+  textarea{min-height:72px;resize:vertical}
+  textarea:focus,select:focus{border-color:var(--gold)}
+  .row{display:flex;gap:10px;align-items:center;margin-top:12px;flex-wrap:wrap}
+  button.primary{background:var(--accent);color:#fff;border:0;border-radius:10px;padding:9px 20px;
+    font-size:14px;font-family:inherit;cursor:pointer}
+  button.primary:disabled{opacity:.55;cursor:default}
+  .hint{font-size:12px;color:var(--muted)}
+  .chips{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+  .chip{background:#FFFDF8;border:1px solid var(--line);border-radius:999px;padding:5px 12px;
+    font-size:12.5px;color:var(--accent);cursor:pointer}
+  .chip:hover{border-color:var(--gold)}
+  .meta{margin-top:16px;font-size:12.5px;color:var(--muted)}
+  .q-tag{display:inline-block;background:#F5EFE2;border:1px solid #EADFC8;color:#7A5A2E;
+    border-radius:6px;padding:2px 8px;margin:3px 6px 3px 0;font-size:12px}
+  .who{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 16px;margin-top:14px}
+  .who .n{font-size:15px;font-weight:700}
+  .who .h{font-size:12px;color:var(--muted);margin-left:6px}
+  .badge{display:inline-block;font-size:11px;border-radius:999px;padding:1px 8px;margin-left:6px}
+  .ok{background:#E1F5EE;color:#0F6E56;border:1px solid #9FE1CB}
+  .warn{background:#FAEEDA;color:#854F0B;border:1px solid #FAC775}
+  .bad{background:#FCEBEB;color:#A32D2D;border:1px solid #F7C1C1}
+  .who .a{margin-top:8px;font-size:14.5px}
+  .who .a h3{font-size:14px;margin:12px 0 4px}
+  .who .a p{margin:0 0 10px}
+  .who .a strong{color:#6B4A1F}
+  .ev{background:#FFFDF8;border:1px solid var(--line);border-left:3px solid var(--gold);border-radius:8px;
+    padding:8px 10px;margin:6px 0;font-size:12.5px;color:#4A4640}
+  .adv{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:12px 14px;margin:8px 0}
+  .adv .tag{font-size:11px;border-radius:5px;padding:1px 7px;margin-right:7px;white-space:nowrap}
+  .adv.derived{border-left:3px solid var(--gold)}
+  .adv.quoted{border-left:3px solid #0F6E56}
+  .adv .l{font-size:11.5px;color:var(--muted);margin-top:5px}
+  .adv .l b{color:#57534E;font-weight:600}
+  .qc{margin-top:12px;font-size:13px}
+  .qc .t{font-size:12px;color:var(--muted);margin:9px 0 4px;font-weight:600}
+  .qc li{margin:3px 0 3px 16px}
+  .vbox{display:inline-block;font-size:12px;border-radius:6px;padding:2px 10px;margin-bottom:10px}
+  .vbox.ok{background:#E1F5EE;color:#0F6E56;border:1px solid #9FE1CB}
+  .vbox.part{background:#FAEEDA;color:#854F0B;border:1px solid #FAC775}
+  .vbox.no{background:#FCEBEB;color:#A32D2D;border:1px solid #F7C1C1}
+  .ev a{color:var(--accent);text-decoration:none}
+  .synth{background:linear-gradient(180deg,#FFFDF8,#fff);border:1px solid var(--gold);border-radius:14px;
+    padding:20px 22px;margin-top:18px;font-size:15px}
+  .synth h3{font-size:15px;margin:14px 0 6px}
+  .disclaim{margin-top:26px;font-size:11.5px;color:var(--muted);border-top:1px dashed var(--line);padding-top:12px}
+  .err{color:#B91C1C;font-size:13px}
+  table.k{width:100%;border-collapse:collapse;margin-top:8px;font-size:13px}
+  table.k th{text-align:left;font-weight:600;color:var(--muted);font-size:11.5px;
+    border-bottom:1px solid var(--line);padding:6px 6px}
+  table.k td{border-bottom:1px solid #F3EEE4;padding:7px 6px;vertical-align:top;line-height:1.6}
+  .p{display:inline-block;border-radius:5px;padding:1px 7px;font-size:11.5px;white-space:nowrap}
+  .p.hi{background:#FCEBEB;color:#A32D2D;border:1px solid #F7C1C1}
+  .p.mid{background:#FAEEDA;color:#854F0B;border:1px solid #FAC775}
+  .p.lo{background:#F1EFE8;color:#5F5E5A;border:1px solid #D3D1C7}
+  .inv{margin-top:10px;font-size:12.5px;background:#FFFDF8;border:1px dashed var(--line);
+    border-radius:8px;padding:8px 10px;color:#4A4640}
+  .spin{display:inline-block;width:10px;height:10px;border:2px solid #EADFC8;border-top-color:var(--gold);
+    border-radius:50%;animation:sp .8s linear infinite;vertical-align:-1px}
+  @keyframes sp{to{transform:rotate(360deg)}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <a class="back" href="/">← 返回总目录</a>
+  <header>
+    <h1>交易观点 Agent</h1>
+    <p>底层一人一库：每位博主只用自己的物料作答；上层再把各自独立的答案横向汇总。</p>
+  </header>
+
+  <div class="tabs">
+    <div class="tab on" data-mode="one">单人问答</div>
+    <div class="tab" data-mode="multi">多博主汇集</div>
+    <div class="tab" data-mode="card">预案卡</div>
+    <div class="tab" data-mode="advise">要建议</div>
+  </div>
+
+  <div class="panel">
+    <select id="kol"></select>
+    <textarea id="q" maxlength="300" placeholder="例：止损一般怎么设？"></textarea>
+    <textarea id="advInfo" maxlength="1200" style="display:none;min-height:56px;margin-top:10px"
+      placeholder="补充信息（可选）：仓位、成本、现价、时间范围……他会根据这些判断经验能不能套上"></textarea>
+    <div class="row">
+      <button class="primary" id="go">开始</button>
+      <span class="hint" id="tip">最多 300 字 · 单人约 5~10 秒</span>
+    </div>
+    <div class="chips">
+      <span class="chip">止损一般怎么设？</span>
+      <span class="chip">小资金该不该做合约？</span>
+      <span class="chip">震荡行情怎么控制磨损？</span>
+      <span class="chip">滚仓复利的前提是什么？</span>
+    </div>
+  </div>
+
+  <div class="meta" id="meta"></div>
+  <div class="meta" id="sessbar" style="margin-top:-6px"></div>
+  <div id="out"></div>
+  <div class="disclaim">本页是对公开推文的历史言论整理，不构成投资建议。引用锚点可点开核对原文。</div>
+</div>
+
+<script>
+const $ = (s) => document.querySelector(s);
+const esc = (s) => String(s == null ? "" : s).replace(/[&<>"]/g, (c) => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+let mode = "one", kols = [], busy = false;
+
+function md(raw) {
+  const out = []; let ul = false, ol = false;
+  const close = () => { if (ul) { out.push("</ul>"); ul = false; } if (ol) { out.push("</ol>"); ol = false; } };
+  for (const l0 of String(raw || "").replace(/\r/g, "").split("\n")) {
+    const l = l0.trim();
+    if (!l) { close(); continue; }
+    if (/^#{1,4}\s/.test(l)) { close(); out.push("<h3>" + fmt(l.replace(/^#{1,4}\s/, "")) + "</h3>"); continue; }
+    const o = l.match(/^(\d+)[.、]\s+(.+)$/);
+    if (o) { if (!ol) { close(); out.push("<ol>"); ol = true; } out.push("<li>" + fmt(o[2]) + "</li>"); continue; }
+    const u = l.match(/^[-*]\s+(.+)$/);
+    if (u) { if (!ul) { close(); out.push("<ul>"); ul = true; } out.push("<li>" + fmt(u[1]) + "</li>"); continue; }
+    close(); out.push("<p>" + fmt(l) + "</p>");
+  }
+  close(); return out.join("");
+}
+function fmt(s) {
+  return esc(s).replace(/\*\*([^*\n]+?)\*\*/g, "<strong>$1</strong>")
+    .replace(/(#[a-zA-Z]{0,3}-?\d{1,2})(?![\w\u4e00-\u9fff])/g, '<span class="q-tag" style="padding:0 5px">$1</span>');
+}
+
+async function loadKols() {
+  const r = await fetch("/api/kols"); const d = await r.json();
+  kols = d.kols || [];
+  $("#kol").innerHTML = kols.map((k) =>
+    `<option value="${k.slug}">${esc(k.name)} ${esc(k.handle)} · ${k.n_tweets} 篇</option>`).join("");
+  syncUI();
+}
+function syncUI() {
+  const one = mode === "one";
+  $("#kol").style.display = (one || mode === "advise") ? "" : "none";
+  $("#advInfo").style.display = mode === "advise" ? "" : "none";
+  const q = $("#q");
+  if (mode === "advise") {
+    q.placeholder = "描述你现在的局面，例：BTC 在 68000 横盘两个多月，手上有一笔成本 66000 的多单，仓位占 25%";
+    q.maxLength = 2000;
+    $("#tip").textContent = "你的处境 · 按该博主的经验给建议 · 会反过来问你缺哪些信息（首次抽经验约 1 分钟）";
+  } else if (mode === "card") {
+    q.placeholder = "粘贴一条新闻或描述发生了什么，例：USDC 跌到 0.87，Circle 承认在 SVB 有 33 亿美元存款";
+    q.maxLength = 600;
+    $("#tip").textContent = "事件描述 · 自动判定场景 · 生成 3 位博主的决策卡（首次约 60~90 秒，之后有缓存）";
+  } else if (mode === "multi") {
+    q.placeholder = "例：小资金该不该做合约？"; q.maxLength = 300;
+    $("#tip").textContent = "最多 300 字 · 自动挑 5 位相关博主 · 约 15~25 秒";
+  } else {
+    q.placeholder = "例：止损一般怎么设？"; q.maxLength = 300;
+    $("#tip").textContent = "最多 300 字 · 约 5~10 秒";
+  }
+}
+document.querySelectorAll(".tab").forEach((t) => t.onclick = () => {
+  document.querySelectorAll(".tab").forEach((x) => x.classList.remove("on"));
+  t.classList.add("on"); mode = t.dataset.mode; syncUI();
+  $("#out").innerHTML = ""; $("#meta").innerHTML = "";
+});
+
+function citeBadge(c) {
+  if (!c) return "";
+  const ok = (c.anchors || []).filter((a) => a.ok).length;
+  const bad = (c.missing || []).length;
+  const badQ = c.unverified_quotes || 0;
+  let s = `<span class="badge ok">锚点 ${ok} 已核</span>`;
+  if (bad) s += `<span class="badge bad">${bad} 处锚点对不上</span>`;
+  if (badQ) s += `<span class="badge warn">${badQ} 处引文待核</span>`;
+  return s;
+}
+
+function renderOne(d) {
+  const k = kols.find((x) => x.slug === d.slug) || {};
+  $("#meta").innerHTML = `<div>检索式：<b>${esc(d.slug)}</b> 单人库 · 命中 ${d.evidence_count} 条 · 覆盖 ${esc((d.coverage || {}).from || "?")} ~ ${esc((d.coverage || {}).to || "?")}</div>`;
+  $("#out").innerHTML = `<div class="who">
+      <div><span class="n">${esc(d.name)}</span><span class="h">${esc(d.handle)}</span>${citeBadge(d.citations)}</div>
+      <div class="a">${md(d.answer)}</div>
+      ${(d.evidence || []).slice(0, 5).map((e) => `<div class="ev">${esc(e.date || "无日期")} ·
+        <a href="/${d.slug}/${e.anchor || ""}" target="_blank" rel="noopener">${esc(e.anchor || "原文")} ↗</a>
+        ${esc((e.title || "").slice(0, 34))}</div>`).join("")}
+    </div>`;
+}
+
+function renderMulti(d) {
+  const tr = d.triage;
+  let triageHtml = "";
+  if (tr) {
+    triageHtml = `<div style="margin-bottom:8px">分诊：${(tr.types || []).map((t) =>
+      `<span class="q-tag">${esc(t)}</span>`).join("") || "未判定"}
+      <span class="hint">（${esc(tr.method)}）据此挑了 ${d.participants.length} 位对口的人${
+      tr.why ? "：" + esc(tr.why) : ""}</span></div>`;
+  }
+  $("#meta").innerHTML = triageHtml + `<div>参与 ${d.participants.length} 位 · 耗时 ${d.elapsed}s ·
+    ${d.participants.map((p) => esc(p.name) + `(${p.evidence_count})`).join("、")}</div>`;
+  const cards = (d.per_kol || []).map((p) => `<div class="who">
+      <div><span class="n">${esc(p.name)}</span><span class="h">${esc(p.handle || "")}</span>${citeBadge(p.citations)}</div>
+      <div class="a">${md(p.answer)}</div></div>`).join("");
+  $("#out").innerHTML = `<div class="synth"><div style="font-size:12.5px;color:var(--muted);margin-bottom:6px">横向汇总</div>${md(d.synthesis)}</div>` + cards;
+}
+
+function prio(p) {
+  const map = { "高": "hi", "中": "mid", "回避": "lo" };
+  return `<span class="p ${map[p] || "lo"}">${esc(p)}</span>`;
+}
+
+function renderCard(rt, d) {
+  $("#meta").innerHTML = `路由：<b>${esc(rt.scenario_name || "无匹配")}</b>
+    <span class="hint">（${esc(rt.method)}，置信度 ${rt.confidence}）</span> · 参与 ${d.cards.length} 位`
+    + (rt.focus ? ` · 聚焦 <b>${esc(rt.focus)}</b>` : "");
+  $("#out").innerHTML = d.cards.map((c) => {
+    if (c.error || !(c.targets || []).length && !(c.situation || []).length) {
+      return `<div class="who"><div><span class="n">${esc(c.name || c.slug)}</span></div>
+        <div class="a" style="color:var(--muted);font-size:13px">这个场景他没有相关素材。</div></div>`;
+    }
+    const inv = c.invalidation || {};
+    const badge = inv.verified ? '<span class="badge ok">失效条件已核</span>'
+                               : '<span class="badge warn">失效条件未核</span>';
+    return `<div class="who">
+      <div><span class="n">${esc(c.name)}</span><span class="h">${esc(c.handle || "")}</span>${badge}</div>
+      <div style="margin-top:8px;font-size:13.5px;color:#4A4640">
+        ${(c.situation || []).map((x) => `<div style="margin:4px 0"><b>${esc(x.label)}</b>：${esc(x.text)}</div>`).join("")}
+      </div>
+      <table class="k"><thead><tr><th style="width:26%">标的</th><th style="width:22%">方向</th>
+        <th>一句话逻辑</th><th style="width:56px">优先级</th></tr></thead><tbody>
+        ${(c.targets || []).map((t) => `<tr><td>${esc(t.asset)}</td><td>${esc(t.action)}</td>
+          <td>${esc(t.logic)}</td><td>${prio(t.priority)}</td></tr>`).join("")}
+      </tbody></table>
+      <div class="inv">失效条件 ${inv.verified ? "✓" : "？"}：${esc(inv.text || "未提及")}
+        ${inv.evidence ? `<br><span style="color:var(--muted)">依据：${esc(inv.evidence)}</span>` : ""}</div>
+      <div style="margin-top:8px;font-size:11.5px;color:var(--muted)">
+        版本 ${esc(c.version)} · 语料截至 ${esc((c.corpus || {}).date_to || "?")}</div>
+    </div>`;
+  }).join("");
+}
+
+function renderTrace(d) {
+  if (!(d.rounds || []).length) return "";
+  const rows = (d.rounds || []).map((r) => {
+    const called = (r.called || []).map((c) => c.name).join("、") || "—";
+    const res = (r.results || []).map((x) =>
+      x.ok ? `<span style="color:#0F6E56">${esc(x.tool)}✓</span>`
+           : `<span style="color:#A32D2D">${esc(x.tool)}✗</span>`).join(" ");
+    const added = (r.exp_added || []).map((x) => x.trigger).join("、");
+    return `<li><b>第${r.round}轮</b> · 查了 ${esc(called)} ${res}
+      <div style="color:var(--muted);font-size:12px;margin-top:2px">
+        ${esc(r.why || "")}${r.missing ? "｜仍缺：" + esc(r.missing) : ""}</div>
+      <div style="color:var(--muted);font-size:12px;margin-top:2px">
+        经验 ${r.n_exp || 0} 条${added ? "｜换上：" + esc(added) : ""}${
+          r.exp_top_changed && !added ? "｜首位改为：" + esc(r.exp_top) : ""}</div></li>`;
+  }).join("");
+  const stopMap = {
+    "model-says-enough": "查够了",
+    "model-says-missing": "有缺口",
+    "gap-needs-user": "剩下的查不到，转为你补充",
+    "all-tools-failed": "工具全失败",
+    "no-valid-call": "无有效调用",
+    "no-progress": "无新进展",
+    "max-rounds": "达到轮次上限",
+    "no-tools": "未启用工具",
+  };
+  const cx = d.complexity || {};
+  const cxTxt = cx.level ? ` · 局面复杂度 ${esc(cx.level)}（预算 ${cx.max_rounds} 轮）` : "";
+  const cxWhy = (cx.reasons || []).length
+    ? `<div style="color:var(--muted);font-size:11.5px;margin:2px 0 6px">判定依据：${esc(cx.reasons.join("；"))}</div>`
+    : "";
+  return `<div class="qc"><div class="t">查证过程（${d.n_rounds || 0} 轮 · ${
+      esc(stopMap[d.stop_reason] || d.stop_reason || "")}${cxTxt}）</div>${cxWhy}<ul>${rows}</ul></div>`;
+}
+
+function renderFacts(d) {
+  if (!(d.tool_calls || []).length) return "";
+  const rows = (d.facts || []).map((f) => {
+    if (f.error) return `<li style="color:#A32D2D">${esc(f.tool)}：查询失败 ${esc(f.error)}</li>`;
+    return `<li><b>${esc(f.tool)}</b>：${esc(factBody(f))}</li>`;
+  }).join("");
+  return `<div class="qc"><div class="t">它自己查到的（${esc(d.tool_why || "实时数据")}）</div><ul>${rows}</ul></div>`;
+}
+
+// 各工具返回的字段不一样，写死字段名会渲染成 undefined。
+// 这里按"值长什么样"通用地描述，不依赖具体工具的 schema。
+function factBody(f) {
+  const parts = [];
+  const add = (k, v) => { if (v !== undefined && v !== null && v !== "") parts.push(k + " " + v); };
+
+  if (Array.isArray(f.quotes) && f.quotes.length) {
+    f.quotes.forEach((q) => {
+      const bits = [];
+      if (q.last !== undefined) bits.push(q.last);
+      if (q.chg24h_pct !== undefined) bits.push((q.chg24h_pct >= 0 ? "+" : "") + q.chg24h_pct + "%");
+      if (q.high24h) bits.push("高 " + q.high24h);
+      if (q.low24h) bits.push("低 " + q.low24h);
+      if (q.quoteVol) bits.push("额 " + Math.round(q.quoteVol).toLocaleString());
+      add(q.exchange || "", bits.join(" "));
+    });
+  }
+  if (f.binance) {
+    const b = f.binance;
+    if (b.markPrice) add("标记价", b.markPrice);
+    if (b.fundingRatePct !== undefined) add("资金费率", b.fundingRatePct + "%");
+    if (b.annualizedPct !== undefined) add("年化", b.annualizedPct + "%");
+    if (b.basisPct !== undefined) add("基差", b.basisPct + "%");
+    if (b.indexPrice) add("指数价", b.indexPrice);
+  }
+  if (f.okx) {
+    if (f.okx.oi) add("持仓", f.okx.oi);
+    if (f.okx.oiUsd) add("持仓额", "$" + Math.round(f.okx.oiUsd).toLocaleString());
+    if (f.okx.fundingRatePct !== undefined) add("资金费率", f.okx.fundingRatePct + "%");
+    if (f.okx.annualizedPct !== undefined) add("年化", f.okx.annualizedPct + "%");
+    if (f.okx.markPrice) add("标记价", f.okx.markPrice);
+  }
+  if (f.basis_pct !== undefined) {
+    add("基差", f.basis_pct + "%");
+    if (f.mark_price) add("标记价", f.mark_price);
+    if (f.index_price) add("指数价", f.index_price);
+    if (f.last_funding_rate !== undefined) add("最近费率", (f.last_funding_rate * 100).toFixed(4) + "%");
+  }
+  if (Array.isArray(f.records) && f.records.length) {
+    const r0 = f.records[0];
+    if (r0.last !== undefined) {
+      add("最新成交", r0.last);
+      if (r0.chg24h_pct !== undefined) add("24h", r0.chg24h_pct + "%");
+    } else if (r0.rate_pct !== undefined) {
+      add("费率序列", f.records.slice(0, 5).map((x) => x.rate_pct + "%").join(" → "));
+    } else if (r0.ratio !== undefined) {
+      add("多空比", r0.ratio + "（多 " + r0.long_pct + "% / 空 " + r0.short_pct + "%）");
+    } else if (r0.oi_usd !== undefined) {
+      add("持仓额序列", f.records.slice(0, 4).map((x) => "$" + Math.round(x.oi_usd / 1e9).toFixed(2) + "B").join(" → "));
+    } else if (r0.posSide !== undefined || r0.size !== undefined) {
+      add("近窗强平", f.n + " 笔 · 最新 " + (r0.time_str || "") + " " + (r0.posSide || "") + " " + (r0.size || "") + " @ " + (r0.price || ""));
+    }
+  }
+  if (f.prices) {
+    Object.entries(f.prices).forEach(([k, v]) => {
+      if (v && v.usd !== undefined) add(k, "$" + v.usd);
+    });
+  }
+  if (f.suggest_position_1pct_usd !== undefined) {
+    add("止损距离", f.stop_distance_pct + "%");
+    add("1%风险仓位", "$" + Math.round(f.suggest_position_1pct_usd).toLocaleString());
+    if (f.approx_liquidation_price) add("近似爆仓价", f.approx_liquidation_price);
+  }
+  // 兜底：至少把标的说清楚，不要出现 undefined
+  if (!parts.length) {
+    const rest = Object.keys(f).filter((k) => !["tool", "as_of", "_call"].includes(k));
+    return rest.length ? rest.map((k) => k + "=" + JSON.stringify(f[k]).slice(0, 60)).join("，") : "（无数据）";
+  }
+  return parts.join("｜");
+}
+
+function renderAdvice(d) {
+  const vmap = { "他的经验能覆盖": "ok", "部分覆盖": "part", "不覆盖": "no" };
+  const vk = vmap[d.verdict] || "part";
+  const items = (d.advice || []).map((a) => {
+    const derived = a.derived !== false;
+    return `<div class="adv ${derived ? "derived" : "quoted"}">
+      <span class="tag ${derived ? "warn" : "ok"}">${derived ? "按经验推演" : "他原话"}</span>
+      <b>${esc(a.action)}</b>
+      <div class="l"><b>依据</b> ${esc(a.basis || "")}</div>
+      ${a.condition ? `<div class="l"><b>触发条件</b> ${esc(a.condition)}</div>` : ""}
+      ${a.caveat ? `<div class="l"><b>不适用</b> ${esc(a.caveat)}</div>` : ""}
+    </div>`;
+  }).join("");
+  const list = (arr) => (arr || []).map((x) => `<li>${esc(x)}</li>`).join("");
+  $("#out").innerHTML = `<div class="who">
+    <div><span class="n">${esc(d.name)}</span><span class="h">${esc(d.handle || "")}</span></div>
+    <div style="margin-top:8px"><span class="vbox ${vk}">经验覆盖：${esc(d.verdict)}</span>
+      ${d.verify_status ? `<span class="vbox ${d.verify_status === "verified" ? "ok" : (d.verify_status === "unverified" ? "no" : "part")}"
+        title="工具查到的数据能不能支撑结论">查证：${
+        { verified: "已核实", partial: "部分核实", unverified: "未能核实", "no-query": "未查证" }[d.verify_status] || d.verify_status
+      }（${d.facts_ok || 0}/${d.facts_total || 0}）</span>` : ""}</div>
+    <div style="font-size:12px;color:var(--muted)">用到他 ${d.n_exp} 条经验（本博主共 ${d.n_exp_total} 条）
+      ${d.n_scene ? ` · 其中 ${d.n_scene} 条来自场景预案` : ""}
+      ${d.cite_audit ? ` · 引用核验 ${d.cite_audit.cite_ok}/${d.cite_audit.cite_total}` : ""}</div>
+    ${renderTrace(d)}
+    <div style="margin-top:10px">${items || '<div style="color:var(--muted);font-size:13px">他没有可套用的经验条目。</div>'}</div>
+    ${renderFacts(d)}
+    ${d.session_id ? `<div class="row" style="margin-top:12px"><button class="primary" id="contBtn" style="padding:6px 14px;font-size:13px">接着追问（带上下文）</button>
+      <span class="hint">会话 ${esc(d.session_id)}</span></div>` : ""}
+    ${(d.questions || []).length ? `<div class="qc"><div class="t">他需要你补充这些信息</div><ul>${list(d.questions)}</ul></div>` : ""}
+    ${(d.checks || []).length ? `<div class="qc"><div class="t">他会让你先自己查这些</div><ul>${list(d.checks)}</ul></div>` : ""}
+    ${d.unknown ? `<div class="qc"><div class="t">他的经验没覆盖的部分</div>
+      <div style="font-size:12.5px;color:#57534E">${esc(d.unknown)}</div></div>` : ""}
+  </div>`;
+}
+
+async function runAggregate(question) {
+  busy = true; const btn = document.getElementById("fbBtn"); if (btn) btn.disabled = true;
+  $("#meta").innerHTML = '<span class="spin"></span> 正在让多位博主各自作答…';
+  try {
+    const r = await fetch("/api/aggregate", { method: "POST", headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ question, max_kol: 5 }) });
+    if (!r.ok) throw new Error("HTTP " + r.status);
+    renderMulti(await r.json());
+  } catch (e) {
+    $("#out").innerHTML = `<div class="err">请求失败：${esc(e.message)}</div>`;
+  } finally { busy = false; }
+}
+
+async function goCard() {
+  const text = $("#q").value.trim();
+  if (!text || busy) return;
+  busy = true; $("#go").disabled = true;
+  $("#out").innerHTML = ""; $("#meta").innerHTML = '<span class="spin"></span> 正在判定场景…';
+  try {
+    const r1 = await fetch("/api/route", { method: "POST", headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ text }) });
+    const rt = await r1.json();
+    if (!rt.scenario) {
+      $("#meta").innerHTML = "没有匹配的场景卡";
+      const fb = rt.fallback;
+      $("#out").innerHTML = `<div class="who">
+        <div class="a" style="font-size:13.5px">${esc(rt.reason || rt.hint || "")}</div>
+        ${fb ? `<div class="a" style="color:var(--muted);font-size:13px">${esc(fb.note || "")}</div>
+        <div class="row"><button class="primary" id="fbBtn">改用多人汇集回答</button></div>` : ""}
+      </div>`;
+      if (fb) $("#fbBtn").onclick = () => runAggregate(fb.question);
+      return;
+    }
+    $("#meta").innerHTML = `<span class="spin"></span> 已判定为「${esc(rt.scenario_name)}」，正在生成决策卡…`;
+    const r2 = await fetch("/api/playbook", { method: "POST", headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ scenario: rt.scenario, max_kol: 3, focus: rt.focus || null }) });
+    if (!r2.ok) throw new Error("HTTP " + r2.status);
+    renderCard(rt, await r2.json());
+  } catch (e) {
+    $("#out").innerHTML = `<div class="err">请求失败：${esc(e.message)}</div>`;
+  } finally { busy = false; $("#go").disabled = false; }
+}
+
+function renderSessBar(d) {
+  const bar = document.getElementById("sessbar");
+  if (!d.session_id) { bar.innerHTML = ""; return; }
+  bar.innerHTML = `会话 <b>${esc(d.session_id)}</b> · 第 ${d.turn_no || 1} 轮
+    ${d.context_used ? "· 已带上文" : ""}
+    <button id="newSess" style="margin-left:8px;border:1px solid var(--line);background:#fff;border-radius:6px;padding:2px 8px;font-size:12px;cursor:pointer">开新会话</button>`;
+  const nb = document.getElementById("newSess");
+  if (nb) nb.onclick = () => { document.getElementById("out").innerHTML = ""; document.getElementById("sessbar").innerHTML = ""; };
+}
+
+async function contAsk(sid) {
+  const q = $("#q").value.trim();
+  if (!q || busy) return;
+  busy = true; $("#go").disabled = true;
+  $("#meta").innerHTML = '<span class="spin"></span> 正在带着上文继续…';
+  try {
+    const r = await fetch("/api/chat/session", { method: "POST", headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ action: "turn", session_id: sid, slug: $("#kol").value,
+                             situation: q, info: $("#advInfo").value.trim() }) });
+    if (!r.ok) throw new Error("HTTP " + r.status);
+    const d = await r.json();
+    renderAdvice(d);
+    const cb = document.getElementById("contBtn");
+    if (cb) cb.onclick = () => contAsk(d.session_id);
+    $("#meta").innerHTML = `续问 · 带上文 ${d.context_used ? "已用" : "未用"} · ${d.verdict}`;
+    renderSessBar(d);
+  } catch (e) {
+    $("#out").innerHTML = `<div class="err">请求失败：${esc(e.message)}</div>`;
+  } finally { busy = false; $("#go").disabled = false; }
+}
+
+async function goAdvise() {
+  const sit = $("#q").value.trim();
+  if (!sit || busy) return;
+  busy = true; $("#go").disabled = true;
+  $("#out").innerHTML = ""; $("#meta").innerHTML = '<span class="spin"></span> 正在按他的经验推演…';
+  const t0 = Date.now();
+  try {
+    const slug = $("#kol").value;
+    const info = $("#advInfo").value.trim();
+    const r = await fetch("/api/chat/session", { method: "POST", headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ action: "turn", slug, situation: sit, info }) });
+    if (!r.ok) throw new Error("HTTP " + r.status);
+    const d = await r.json();
+    renderAdvice(d);
+    const cb = document.getElementById("contBtn");
+    if (cb) cb.onclick = () => contAsk(d.session_id);
+    $("#meta").innerHTML = `经验推演 · ${((Date.now() - t0) / 1000).toFixed(1)}s`;
+    renderSessBar(d);
+  } catch (e) {
+    $("#out").innerHTML = `<div class="err">请求失败：${esc(e.message)}</div>`;
+  } finally { busy = false; $("#go").disabled = false; }
+}
+
+async function go() {
+  if (mode === "advise") return goAdvise();
+  if (mode === "card") return goCard();
+  const q = $("#q").value.trim();
+  if (!q || busy) return;
+  busy = true; $("#go").disabled = true; $("#out").innerHTML = ""; 
+  $("#meta").innerHTML = '<span class="spin"></span> 正在运行…';
+  const t0 = Date.now();
+  try {
+    let url, body;
+    if (mode === "one") { url = "/api/kol/" + $("#kol").value; body = { question: q, trace: true }; }
+    else { url = "/api/aggregate"; body = { question: q, max_kol: 5 }; }
+    const r = await fetch(url, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body) });
+    if (!r.ok) throw new Error("HTTP " + r.status);
+    const d = await r.json();
+    mode === "one" ? renderOne(d) : renderMulti(d);
+    $("#meta").innerHTML += ` <span style="color:#0F6E56">· ${((Date.now() - t0) / 1000).toFixed(1)}s</span>`;
+  } catch (e) {
+    $("#out").innerHTML = `<div class="err">请求失败：${esc(e.message)}。确认本地服务已启动（python server.py）。</div>`;
+  } finally { busy = false; $("#go").disabled = false; }
+}
+
+$("#go").onclick = go;
+$("#q").addEventListener("keydown", (e) => { if ((e.metaKey || e.ctrlKey) && e.key === "Enter") go(); });
+document.querySelectorAll(".chip").forEach((c) => c.onclick = () => { $("#q").value = c.textContent.trim(); go(); });
+loadKols().catch(() => { $("#kol").innerHTML = '<option>加载失败</option>'; });
+</script>
+</body>
+</html>

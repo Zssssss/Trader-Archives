@@ -1,0 +1,170 @@
+{
+ "schema": 3,
+ "version": "4fa546b9bc59",
+ "as_of": null,
+ "focus": null,
+ "corpus": {
+  "n_docs": 1191,
+  "date_from": "2020-11-23",
+  "date_to": "2026-11-28"
+ },
+ "scenario": "depeg",
+ "scenario_name": "稳定币脱锚",
+ "slug": "vida_bwe",
+ "name": "Vida",
+ "handle": "@Vida_BWE",
+ "situation": [
+  {
+   "label": "市场本质",
+   "text": "他把脱锚看成恐慌加周末银行关门的流动性失灵，「市场先生隔三差五就会系统失灵」，暴雷论最响时反而是他出手的时点（2023-03-11 #t-04）。"
+  },
+  {
+   "label": "资金流向",
+   "text": "他先算最坏公允值再买：即便Circle赔光SVB的钱，USDC仍值约0.925，0.938附近是接盘位（2023-03-11 #t-04）。"
+  },
+  {
+   "label": "动手前核实",
+   "text": "先判断是不是拥挤交易：合约做多USDC资金费率极高，一次结算就吃掉大量利润，所以目标价只给0.995而非1（2023-03-13 #t-04）。"
+  }
+ ],
+ "watch": [
+  {
+   "item": "资金费率",
+   "why": "衡量做多USDC是否拥挤、利润会被结算吃掉的幅度"
+  },
+  {
+   "item": "官方救助表态",
+   "why": "决定是继续加仓还是了结，其加仓依据是储户被保释"
+  },
+  {
+   "item": "最坏公允价",
+   "why": "价格是否已跌到连最坏情形都不值的水平"
+  },
+  {
+   "item": "周末休市",
+   "why": "银行不开门是这轮恐慌的来源"
+  }
+ ],
+ "targets": [
+  {
+   "asset": "USDC 现货与杠杆（OKX/币安）",
+   "action": "做多",
+   "logic": "0.9附近抄底、0.938继续加仓，押救助落地与平价回归（2023-03-11 #t-04）",
+   "priority": "高"
+  },
+  {
+   "asset": "USDC 永续合约",
+   "action": "做多但目标下移",
+   "logic": "资金费率太贵，目标价让到0.995而非1，避免结算吃掉利润（2023-03-13 #t-04）",
+   "priority": "中"
+  },
+  {
+   "asset": "USDT 敞口",
+   "action": "对冲",
+   "logic": "做多USDC等于做空USDT，他用USDC仓位对冲持有的USDT（2024-10-25 #t-04）",
+   "priority": "中"
+  },
+  {
+   "asset": "BUSD 现货",
+   "action": "减仓",
+   "logic": "在0.9964卖掉BUSD现货先降风险，为脱锚交易腾出风险预算（2023-03-11 #t-04）",
+   "priority": "中"
+  }
+ ],
+ "invalidation": {
+  "text": "若USDC跌破0.94，则隔夜崩盘的假设成立，应止损离场；若预期中的周末脱锚始终没有出现，就直接平掉仓位，不继续持有等兑现。",
+  "evidence": "2023-03-12 #t-04；2024-10-26 #t-04",
+  "verified": true
+ },
+ "exp_refs": [],
+ "exp_candidates": [],
+ "gaps": "片段只覆盖USDC在SWB与周末场景的脱锚，未提及非USDC稳定币（算法稳定币、USD1等）的处理方式；也没有讲链上赎回通道受阻时怎么估值、脱锚拖过数日的时间止损，以及单笔仓位与杠杆上限的规则。",
+ "evidence_count": 12,
+ "evidence": [
+  {
+   "date": "2024-10-25",
+   "anchor": "#t-04",
+   "title": "[X] #t-04 2.1 10.11 连环爆仓、异常大单与脱锚抄底实录 · USDT脱锚时的杠杆对冲实录",
+   "text": "also entered 6m USDC on binance spot leverage to hedge my USDT, don't know will there be a fake&temporary depeg after asian institutions wake up and sees the news",
+   "score": 19.179
+  },
+  {
+   "date": "2024-10-26",
+   "anchor": "#t-04",
+   "title": "[X] #t-04 2.1 10.11 连环爆仓、异常大单与脱锚抄底实录",
+   "text": "Closed this USDC position because the expected weekend depeg didn’t happen again, looks like people has used to tether fuds",
+   "score": 18.582
+  },
+  {
+   "date": "2023-03-13",
+   "anchor": "#t-04",
+   "title": "[知乎想法] #t-04 2.1 10.11 连环爆仓、异常大单与脱锚抄底实录 · USDC脱锚时的合约套利操作",
+   "text": "目前又盈利大概8万刀 | 我的目标价是0.995左右，而不是$1，因为目前合约做多USDC是一个很拥挤的交易，资金费率特别高，1次资金费率结算就能吃掉很多利润。\n我还记得昨天Twitter上中文圈的kol大部分都在散布USDC暴雷论、USDC挤兑论",
+   "score": 14.82
+  },
+  {
+   "date": "2025-12-21",
+   "anchor": "#t-04",
+   "title": "[TG 投机之路] #t-04 2.1 10.11 连环爆仓、异常大单与脱锚抄底实录 · 早期利用杠杆放大确定性机会",
+   "text": "我一路走来梭哈过吗？\n梭哈过。在早期阶段。\n我举其中三个例子\n- 2021年时用程序自动狙击马斯克推文提及DOGE。当时一个币安账户DOGEUSDT 10x杠杠限额是10万美元，我用2个主账户20个子账户来绕过这个持仓限制进行狙击。能以20万U本金一次开200万U仓位。\n- 2023年3月份，我当时身价500万美元。当时发生硅谷SVB银行事件导致usdc脱钩，我在usdc均价0.9抄底了100万u、又在美国财政部说会bail out所有银行储户时立马在币安合约上以0.96均价梭哈了500万美元USDC。相当于真-All In了。\n- 2023年10月份，我当时身价1000万美元，出现Grayscale打赢官司的新闻时我做多了1500万美元BTC，后来这则新闻短时间驱动BTC上涨好几个%。\n以上三个例子共同特点…",
+   "score": 10.953
+  },
+  {
+   "date": "",
+   "anchor": "#t-04",
+   "title": "2.1 10.11 连环爆仓、异常大单与脱锚抄底实录（极端行情捕捉与重大战役复盘）",
+   "text": "市场先生隔三差五就会出现系统失灵。完整记录 10.11 流动性踩踏、BROCCOLI714 异常挂单、SVB USDC 与 USD1 周末脱锚等黑天鹅瞬间的盘口取证与果断出击。",
+   "score": 9.784
+  },
+  {
+   "date": "2023-03-11",
+   "anchor": "#t-04",
+   "title": "[X] #t-04 2.1 10.11 连环爆仓、异常大单与脱锚抄底实录",
+   "text": "Status: right now I'm in a 1.6m position at USDC\nAvg around 0.92, majoyly on OKX margin\nSold the BUSD spot at 0.9964 to de-risk a bit",
+   "score": 9.456
+  },
+  {
+   "date": "2023-03-12",
+   "anchor": "#t-04",
+   "title": "[X] #t-04 2.1 10.11 连环爆仓、异常大单与脱锚抄底实录",
+   "text": "Re-entered the USDC peg trade at 0.958 on a 2m position, I'm betting on US gov's bail out/redemption plan. SVB is too big to fail.\nset my stoploss at 0.94[] to prevent overnight nuke.",
+   "score": 9.124
+  },
+  {
+   "date": "2023-03-13",
+   "anchor": "#t-04",
+   "title": "[知乎想法] #t-04 2.1 10.11 连环爆仓、异常大单与脱锚抄底实录 · USDC脱锚期增持450万刀",
+   "text": "将USDC的头寸增加到了450万刀 | 美联储已经宣布会保释所有的储户",
+   "score": 9.078
+  },
+  {
+   "date": "2023-03-11",
+   "anchor": "#t-04",
+   "title": "[X] #t-04 2.1 10.11 连环爆仓、异常大单与脱锚抄底实录 · 现货减仓后的持仓状态",
+   "text": "Update: I've derisked a bit here, and reduced a 300k position. Now I hold 1.3m USDC in spot.",
+   "score": 9.039
+  },
+  {
+   "date": "2024-10-25",
+   "anchor": "#t-04",
+   "title": "[X] #t-04 2.1 10.11 连环爆仓、异常大单与脱锚抄底实录",
+   "text": "@MrDDSSy 做多USDC = 做空USDT",
+   "score": 8.907
+  },
+  {
+   "date": "2023-03-11",
+   "anchor": "#t-04",
+   "title": "[X] #t-04 2.1 10.11 连环爆仓、异常大单与脱锚抄底实录 · 周末脱锚行情的抄底实录",
+   "text": "Aped 300k USDC spot on OKX at 0.947 (thanks to the chinese whale) and 100k perp on Bybit at 0.95",
+   "score": 8.883
+  },
+  {
+   "date": "2023-03-11",
+   "anchor": "#t-04",
+   "title": "[X] #t-04 2.1 10.11 连环爆仓、异常大单与脱锚抄底实录",
+   "text": "Entered another 600k $USDC on OKX margin at 0.938 avg. The market participants are panic due to bank closed during the weekend. Even the worse case scenario that Circle loses all SVB money, the USDC would still worth 0.925 fair market value.",
+   "score": 8.816
+  }
+ ],
+ "built_at": 1796220048
+}

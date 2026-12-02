@@ -1,0 +1,171 @@
+{
+ "schema": 3,
+ "version": "2769480d6fcc",
+ "as_of": null,
+ "focus": null,
+ "corpus": {
+  "n_docs": 3765,
+  "date_from": "2021-04-09",
+  "date_to": "2026-09-26"
+ },
+ "scenario": "liquidation",
+ "scenario_name": "插针与连环清算",
+ "slug": "kuigas",
+ "name": "丰密",
+ "handle": "@KuiGas",
+ "situation": [
+  {
+   "label": "市场本质",
+   "text": "极端行情下，协议清算价可能远离市价，直接清算爆仓（2023-11-06 #t-11）"
+  },
+  {
+   "label": "资金流向",
+   "text": "币价与赚钱效应决定资金聚集方向（2024-11-10 #t-04；2025-01-20 #t-04）"
+  },
+  {
+   "label": "动手前核实",
+   "text": "先查强平价、抵押率与Gas，再确认清算价是否偏离市价（2025-02-24 #art-05；2023-11-06 #t-11）"
+  }
+ ],
+ "watch": [
+  {
+   "item": "借贷利率",
+   "why": "利率是重要先行指标（2024-01-02 #t-04）"
+  },
+  {
+   "item": "强平价格",
+   "why": "借贷时必须关注强平价（2025-02-24 #art-05）"
+  },
+  {
+   "item": "实际抵押率",
+   "why": "低质押率可降低清算风险（2024-01-02 #t-04）"
+  },
+  {
+   "item": "清算价偏离",
+   "why": "极端行情会远离市场价清算（2023-11-06 #t-11）"
+  }
+ ],
+ "targets": [
+  {
+   "asset": "USDC/USDT",
+   "action": "低质押率借入作缓冲",
+   "logic": "低质押率借入稳定币，几乎不存在被清算风险（2024-01-02 #t-04）",
+   "priority": "高"
+  },
+  {
+   "asset": "ARB+OP",
+   "action": "半仓抵押、低质押率持有",
+   "logic": "半仓抵押配合低质押率，几乎不存在被清算风险（2024-01-02 #t-04）",
+   "priority": "高"
+  },
+  {
+   "asset": "SUI/haSUI",
+   "action": "按强平价调抵押并留Gas",
+   "logic": "盯强平价调整抵押，Gas预留1-2 SUI（2025-02-24 #art-05）",
+   "priority": "中"
+  },
+  {
+   "asset": "AboardExchange衍生品合约",
+   "action": "回避新增与加仓",
+   "logic": "极端行情会远离市场价清算爆仓（2023-11-06 #t-11）",
+   "priority": "回避"
+  }
+ ],
+ "invalidation": {
+  "text": "极端行情下，衍生品协议价格远离市场价时会触发清算爆仓",
+  "evidence": "（2023-11-06 #t-11）“极端行情会远离市场价给你清算爆仓。之前也发过推提醒他们会远离市场价清算。”",
+  "verified": true,
+  "derived": true
+ },
+ "exp_refs": [],
+ "exp_candidates": [],
+ "gaps": "未覆盖插针幅度与持续时间、精确强平阈值、清算深度和滑点、利率与币价联动，也没有协议故障或稳定币脱锚的处置预案；片段未给出失效条件。",
+ "evidence_count": 12,
+ "evidence": [
+  {
+   "date": "2022-03-30",
+   "anchor": "#t-06",
+   "title": "#t-06 3.2 DeFi、链抽象、预测市场与新协议深度评析 · Timeswap无许可借贷体验",
+   "text": "#Timeswap :\n第一个完全无许可、无预言机、不可清算、固定期限的借贷协议,类比uni的交易，只是在借贷领域，在测试借贷测过多次但只有上了主网matic才发现其牛逼之处，种子轮投资方multi，顾问是matic创始人。第一轮主网5万刀的流动性一周时间过去了，也算测试吧，没有奖励没有激励,借贷刚开始有点烧脑",
+   "score": 7.512
+  },
+  {
+   "date": "2025-12-08",
+   "anchor": "#t-04",
+   "title": "#t-04 2.2 宏观流动性、稳定币与行业结构演变 · 币安合规与阿布扎比观察",
+   "text": "币安 将于 2026 年 1 月 5 日，正式在阿布扎比全球市场（ADGM）金融服务监管局（FSRA）全面授权监管框架下开展全球受监管业务。\n这是币安历史上最关键的一次合规跃迁：从全球最大交易所正式升级为在世界最严格金融监管框架下运营的全球数字资产基础设施级平台。\n我个人比较关心这里提到的\n「三个获得许可的实体——交易所、清算所和经纪交易商——将分别进行交易、托管、结算和场外交易活动，模拟传统的金融市场基础设施」\n也就是说，完全对标传统金融体系，币安将通过三个完全独立的持牌机构运营，模拟传统金融市场基础设施，实现 “交易、托管、清算、做市”彻底分离，极大提升风控与透明度。\n✅ 交易所：负责现货 + 衍生品交易\n✅ 清算+托管：负责清算、结算、资产安全托管\n✅ 经纪+OTC：负责场外交易、做市、换汇、自营交易…",
+   "score": 7.473
+  },
+  {
+   "date": "2024-01-02",
+   "anchor": "#t-04",
+   "title": "#t-04 2.2 宏观流动性、稳定币与行业结构演变 · 抵押ARB借贷加仓ETH的实操复盘",
+   "text": "利率∎\nBA的理财存款达到14%，借贷利率达到17%，利率是一个非常重要的先行指标，24年注定是爆炸的一年，我等屌丝何其有幸参与其中\n之前丰密的做法：抵押了手上持仓大概1半的ARB+OP，以非常低的质押率借贷usdc/usdt，几乎不存在被清算风险，在1530附近买入ETH，ETH投入Layer2-践行亏Gas\n无论风雨，积跬步，至千里！践行",
+   "score": 7.462
+  },
+  {
+   "date": "2024-11-10",
+   "anchor": "#t-04",
+   "title": "#t-04 2.2 宏观流动性、稳定币与行业结构演变 · 生态没有赚钱效应都是白搭",
+   "text": "此处需要点名@moshaikh @AveryChing你们做的很好了，但是币价才是真正的助推器，不要天天喊tps如何如何，你们的生态没有赚钱效应，如何吸引用户，meme，空投，dapp任何都做的很糟糕，原生usdt喊了几个月了一直soon···············。 This needs to be named @moshaikh @AveryChing you guys are doing a great job now but the coin price is the real enabler, don't shout how tps is every day, your ecosystem has no money making effect, how do you attract users,…",
+   "score": 7.344
+  },
+  {
+   "date": "2021-11-07",
+   "anchor": "#t-06",
+   "title": "#t-06 3.2 DeFi、链抽象、预测市场与新协议深度评析 · 低市值项目盘面与流动性追踪",
+   "text": "fuse:0.36\nFuse Token on BSC:\n0x5857c96dae9cf8511b08cb07f85753c472d36ea3\nuniswap:\n0x970b9bb2c0444f5e81e9d0efb84c8ccdcdcaf84d\nWhat are you waiting for？3 dollars，3 dollars，The current circulating market value is extremely low, still at $100",
+   "score": 7.265
+  },
+  {
+   "date": "2025-02-24",
+   "anchor": "#art-05",
+   "title": "Sui 生态头部流动性质押协议Haedal明牌百万美金代币奖励",
+   "text": "每个任务奖励：15万U等值 $Haedal\n• 将 haSUI 和 SUI 提供给 Cetus 流动性池，赚取流动性收益。\n🌱 4. 任务五 & 六：再质押任务\n每个任务奖励：15万U等值 $Haedal\n将在 Haedal 质押获得的 haSUI，分别质押到 Navi 或 Scallop 平台。\n借贷风险：借 SUI 时务必关注 强平价格，市场波动时及时调整抵押物。\nGas 费预留：质押时不要点击 MAX，留出 1-2 个SUI 作为 Gas 费。\n收益计算：质押奖励按每小时计算，若验证后立即取出，将无法获得收益。\n赎回时间：Haedal 赎回需要24小时解锁期.\nSUI生态更多DEFI协议一览：\nhttps://defillama.com/chain/Sui\n2025年2月24日 @kuigas",
+   "score": 7.113
+  },
+  {
+   "date": "2023-11-06",
+   "anchor": "#t-11",
+   "title": "#t-11 5.2 黑心协议曝光、假盘与防骗预警 · 曝光黑心衍生品协议Aboard",
+   "text": "小心⚠️这个衍生品协议 @AboardExchange\nAboard最早部署在ARB生态上，后来部署@zkSync+@avax+@Scroll_ZKP。大概这几个问题：\n1、霸占资产：存钱ETH/USDC，有一定概率不到账，前端无法显示，近日，有亏友存入4.1E因前端bug至今无法取回，官方态度嚣张，大概率2人团队！丰密替亏友说了几句话，牛逼，直接把我踢出DC。\n2、极端行情会远离市场价给你清算爆仓。之前也发过推提醒他们会远离市场价清算。\n3、Pua：之前发过NFT，PUA玩法，没啥人使用也不值钱。",
+   "score": 5.6
+  },
+  {
+   "date": "2025-01-20",
+   "anchor": "#t-04",
+   "title": "#t-04 2.2 宏观流动性、稳定币与行业结构演变 · 散户在哪里，泡沫就在哪里",
+   "text": "写的真好啊，撸空投的伙伴也看看。\n哪里有财富效应，散户就会去那里，\n人在，钱在，泡沫就在，",
+   "score": 5.384
+  },
+  {
+   "date": "2025-02-02",
+   "anchor": "#t-04",
+   "title": "#t-04 2.2 宏观流动性、稳定币与行业结构演变",
+   "text": "年过完了，几个大项目要来了，来真的，来大的\nStory @StoryProtocol \nSolayer @solayer_labs \nNillion @nillion \nBerachain @berachain\nLinea @LineaBuild\nMove @movementlabsxyz",
+   "score": 5.323
+  },
+  {
+   "date": "2022-02-15",
+   "anchor": "#t-06",
+   "title": "#t-06 3.2 DeFi、链抽象、预测市场与新协议深度评析 · Rift解决Token流动性痛点",
+   "text": "Rift致力于帮助各个Dao提供Token的可持续流动性，很多项目发行代币前期都会缺乏流动性,这时候就需要有做市商参与，所以项目方会选择跟机构合作，比如Jump Trading这种本身在传统金融里就是大型做市商，但是代价就是会把一部分代币也是Dao的治理权给到机构，Rift主要解决的就是这个痛点。",
+   "score": 5.285
+  },
+  {
+   "date": "2024-11-20",
+   "anchor": "#t-04",
+   "title": "#t-04 2.2 宏观流动性、稳定币与行业结构演变 · 吐槽 Aptos 官方不够接地气",
+   "text": "如果我是aptos官方，直接下场拉爆它，满屏的爆炸💥新闻，搞出赚钱效应，官方还是太含蓄了，不接地气。\n买狗脸DOG FACE",
+   "score": 5.272
+  },
+  {
+   "date": "2025-07-23",
+   "anchor": "#t-04",
+   "title": "#t-04 2.2 宏观流动性、稳定币与行业结构演变 · OKX多链xBTC资产解析",
+   "text": "📍里程碑达成｜超 1,000 枚 xBTC 已完成铸造，链上价值突破 1.2 亿美金\nxBTC 是由 OKX 推出、1:1 锚定 BTC 的多链资产，已支持在 Solana、Aptos、Sui 等高性能链之间流通。作为链上资产，其信用来源于 OKX 的链下储备证明系统，确保每一枚 xBTC 背后均有真实 BTC 支撑，并定期通过自有的储备证明系统，定期公开 BTC 储备与链上发行量，增强可信度。\n战略意图非常明显：\nxBTC 的推出，不只是资产映射，更是 OKX 在 BTCfi 赛道的关键一招：释放 BTC 金融属性：将原本“躺平”的 BTC 注入多链 DeFi 场景，实现借贷、做市、挖矿等收益策略。\n打造 BTC 多链流动标准：借助 OKX 钱包生态，xBTC 成为默认资产，绑定用户，提高 Web3 钱包的…",
+   "score": 5.21
+  }
+ ],
+ "built_at": 1796248652
+}

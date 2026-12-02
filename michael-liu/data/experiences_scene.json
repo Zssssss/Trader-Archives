@@ -1,0 +1,92 @@
+{
+ "slug": "michael-liu",
+ "n": 5,
+ "notes": [
+  {
+   "scope": "scene:breakout",
+   "scenario": "breakout",
+   "scenario_name": "主升浪启动",
+   "focus": null,
+   "trigger": "遇到「主升浪启动」这类事件",
+   "action": "刚走出Higher High的新主线（具体标的未提及）→在关键买点右侧分批建仓；已走完主升浪并破位的旧龙头→回避，反弹时逢高空；黄金（对失序加速的宏观对冲）→视为资金的自然去处；二段主升后的持仓→分批落袋",
+   "boundary": "如果价格结构重新转成lower high和lower low，就说明主升浪的右侧假设已经不成立：此时不应再做右侧多单，突破一律按Bull Trap处理；只有等趋势真正改变后，才重新评估。加密、黄金、存储股等旧龙头破位后，更不能因为它们比高点便宜就抄底。",
+   "cite_keys": [
+    "michael-liu::MM-05",
+    "michael-liu::MM-03",
+    "michael-liu::#t-11"
+   ],
+   "cite_verified": true,
+   "built_at": 1796249902,
+   "card_version": "c67047e27590"
+  },
+  {
+   "scope": "scene:etf",
+   "scenario": "etf",
+   "scenario_name": "ETF / 机构进场",
+   "focus": null,
+   "trigger": "遇到「ETF / 机构进场」这类事件",
+   "action": "BTC→等换手信号再抄底；ETH→轻仓博反弹；MSTR→回避依赖其资金面的仓位",
+   "boundary": "ETF端持续净流出、机构买盘只剩MSTR单一融资来源时，结构性资金流入叙事不再成立；且他视ETF流出为正常卖出而非黑天鹅，并按高点到低点约一年的熊市周期理解（2026-07-06 #t-09）",
+   "cite_keys": [
+    "michael-liu::#t-09",
+    "michael-liu::#t-11",
+    "michael-liu::MM-01"
+   ],
+   "cite_verified": true,
+   "built_at": 1796248893,
+   "card_version": "6019efedc8d3"
+  },
+  {
+   "scope": "scene:liquidation",
+   "scenario": "liquidation",
+   "scenario_name": "插针与连环清算",
+   "focus": null,
+   "trigger": "遇到「插针与连环清算」这类事件",
+   "action": "市场本质：他把本轮看作大型流动性清算，并质疑插针价格与K线数据真实性。（2025-10-14 #t-15）；资金流向：撤流时山寨承压；清算后主流币恢复慢，小币可能走强。（2024-09-18 #t-15；2025-10-14 #t-15）；动手前核实：他的核实重点是做市商是否撤流、关键K线是否被改。（2024-09-18 #t-15；2025-10-14 #t-15）",
+   "boundary": "（他的资料里没有明确讲过失效条件）",
+   "cite_keys": [
+    "michael-liu::#t-15",
+    "michael-liu::MM-01",
+    "michael-liu::#t-06"
+   ],
+   "cite_verified": true,
+   "built_at": 1796248787,
+   "card_version": "7b0796f04961"
+  },
+  {
+   "scope": "scene:exchange",
+   "scenario": "exchange",
+   "scenario_name": "交易所暴雷",
+   "focus": null,
+   "trigger": "遇到「交易所暴雷」这类事件",
+   "action": "中心化交易所资产→优先提币撤离；ETH→巨量换手后择机买入；BTC→较ETH延后观察底部",
+   "boundary": "ETH换手量达到FTX/三箭暴雷级别（历史周期级巨量换手）时视为抄底信号位",
+   "cite_keys": [
+    "michael-liu::#t-09",
+    "michael-liu::#t-10",
+    "michael-liu::MM-01"
+   ],
+   "cite_verified": true,
+   "built_at": 1796248714,
+   "card_version": "60e47cb5e802"
+  },
+  {
+   "scope": "scene:depeg",
+   "scenario": "depeg",
+   "scenario_name": "稳定币脱锚",
+   "focus": null,
+   "trigger": "遇到「稳定币脱锚」这类事件",
+   "action": "破位的关联结构股（如STRC类）→逢高空、不抄底；CRCL（Circle股票）→逢跌分批建仓；BTC（脱锚波及时）→观察为主、不恐慌；USDC（恐慌抛售时）→恐慌中被换出可观察承接",
+   "boundary": "若发行方现金仍能覆盖足够月份偿付、且未被迫降息或未开始卖底层资产，则做空关联股的合力下跌逻辑不成立（如现金够偿还8个月、利息未降为0时，脱锚尚未发生）",
+   "cite_keys": [
+    "michael-liu::#t-15",
+    "michael-liu::#t-10",
+    "michael-liu::MM-04"
+   ],
+   "cite_verified": true,
+   "built_at": 1796247940,
+   "card_version": "b7baacd16978"
+  }
+ ],
+ "built_at": 1796250316
+}

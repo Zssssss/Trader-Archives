@@ -1,0 +1,124 @@
+{
+ "slug": "vida_bwe",
+ "n": 7,
+ "notes": [
+  {
+   "scope": "scene:macro",
+   "scenario": "macro",
+   "scenario_name": "宏观冲击（加息/数据超预期）",
+   "focus": null,
+   "trigger": "遇到「宏观冲击（加息/数据超预期）」这类事件",
+   "action": "BTC→公布前2小时偏空、公布后10分钟偏多（短线）；ETH-PERP→数据超预期且黄金道指瞬涨时短线做多，15分钟内分批平仓；A股顺周期（宝钢股份、南玻A）→分批减仓、回避",
+   "boundary": "数据未超预期，或公布瞬间黄金、道指期货没有瞬时大涨，则他的ETH-PERP短线多不成立；BTC公布后10分钟做多只是待统计猜测，未验证则不采用。",
+   "cite_keys": [
+    "vida_bwe::#t-09",
+    "vida_bwe::MM-01",
+    "vida_bwe::#art-59-0"
+   ],
+   "cite_verified": true,
+   "built_at": 1796250057,
+   "card_version": "36aed204089a"
+  },
+  {
+   "scope": "scene:exchange",
+   "scenario": "exchange",
+   "scenario_name": "交易所暴雷",
+   "focus": null,
+   "trigger": "遇到「交易所暴雷」这类事件",
+   "action": "脱锚稳定币（USDC/USD1类）→合约做多博回锚；事件所平台币（FTT类）→消息面快打短线；小交易所/理财协议资产（USDE类）→提币并换USDT/USD1；去中心化美股代币平台→回避",
+   "boundary": "做多回锚交易的边界：拥挤交易资金费率特别高时，目标价下调到0.995左右而非$1，一次费率结算就能吃掉很多利润；若是挪用资产型（FTX式）而非被盗型暴雷，行业援助逻辑不成立，只靠消息面快打。",
+   "cite_keys": [
+    "vida_bwe::#t-04",
+    "vida_bwe::MM-05",
+    "vida_bwe::k-macro-01"
+   ],
+   "cite_verified": true,
+   "built_at": 1796248029,
+   "card_version": "81be749a2c49"
+  },
+  {
+   "scope": "scene:crash",
+   "scenario": "crash",
+   "scenario_name": "黑天鹅闪崩",
+   "focus": null,
+   "trigger": "遇到「黑天鹅闪崩」这类事件",
+   "action": "期权（Deribit/美股期权卖P）→卖看跌收权利金；超跌主流币（如SOL）→短线做多抢反弹；交易所内资金→立即分散提现；10年后到期0息美国国债→长期持有保险仓",
+   "boundary": "具体条件：当黑天鹅已把市场杠杆彻底出清（如2026年2月贵金属与crypto那波之后），近期不再有easy机会，超跌反弹快打打法即不成立；另外交易所冻结是其策略唯一黑天鹅，若通道异常需先保资金",
+   "cite_keys": [
+    "vida_bwe::#t-08",
+    "vida_bwe::#t-05",
+    "vida_bwe::#t-04"
+   ],
+   "cite_verified": true,
+   "built_at": 1796247131,
+   "card_version": "7870361abb8b"
+  },
+  {
+   "scope": "scene:liquidation",
+   "scenario": "liquidation",
+   "scenario_name": "插针与连环清算",
+   "focus": null,
+   "trigger": "遇到「插针与连环清算」这类事件",
+   "action": "BTCUSDT（币安现货）→极端插针瞬间现货买入；折扣的BWETH/BNSOL→大额抄底现货折扣；FDUSD→暴跌折价时买入；小交易所/DEX Perp上的同等操作→回避",
+   "boundary": "止损条件：Supertrend 在 96k 是支撑，但跌到 92k 时支撑不成立，要退出",
+   "cite_keys": [
+    "vida_bwe::k-camp-14",
+    "vida_bwe::k-macro-01",
+    "vida_bwe::#t-04"
+   ],
+   "cite_verified": true,
+   "built_at": 1796246984,
+   "card_version": "7ea981c58a39"
+  },
+  {
+   "scope": "scene:etf",
+   "scenario": "etf",
+   "scenario_name": "ETF / 机构进场",
+   "focus": null,
+   "trigger": "遇到「ETF / 机构进场」这类事件",
+   "action": "BTC→真实ETF消息落地时解除全部套保；BTC→事件涨幅完全回吐时买回；BTC→假ETF突发消息反向做空；BTC→脉冲急拉时套保",
+   "boundary": "未核实多条独立信源前，任何ETF消息一律不当作真实利好操作：2023-10-16 Cointelegraph假ETF消息曾骗过全市场，他靠4条信源核验才避开并反手做空（2023-10-16 #camp-20）",
+   "cite_keys": [
+    "vida_bwe::k-macro-01",
+    "vida_bwe::k-camp-20",
+    "vida_bwe::#t-09"
+   ],
+   "cite_verified": true,
+   "built_at": 1796246506,
+   "card_version": "692e17df1a7e"
+  },
+  {
+   "scope": "scene:depeg",
+   "scenario": "depeg",
+   "scenario_name": "稳定币脱锚",
+   "focus": null,
+   "trigger": "遇到「稳定币脱锚」这类事件",
+   "action": "USDC 现货与杠杆（OKX/币安）→做多；USDC 永续合约→做多但目标下移；USDT 敞口→对冲；BUSD 现货→减仓",
+   "boundary": "若USDC跌破0.94，则隔夜崩盘的假设成立，应止损离场；若预期中的周末脱锚始终没有出现，就直接平掉仓位，不继续持有等兑现。",
+   "cite_keys": [
+    "vida_bwe::#t-04"
+   ],
+   "cite_verified": true,
+   "built_at": 1796220048,
+   "card_version": "4fa546b9bc59"
+  },
+  {
+   "scope": "scene:liquidation",
+   "scenario": "liquidation",
+   "scenario_name": "插针与连环清算",
+   "focus": "WLFI",
+   "trigger": "遇到「插针与连环清算」，标的涉及 WLFI",
+   "action": "USD1（Gate 等现货）→折价抄底，等待回锚；USD1 持仓→先以 0.997 卖出避险，再低位接回；WLFI→回避追空与抄底",
+   "boundary": "他这套做法的前提是“出问题的是 WLFI 的币价，而非 USD1 备兑本身”，且要等工作日回锚；若脱锚源于 USD1 备兑或储备本身受损，或工作日恢复交易后折价仍未收敛，则折价抄底与等待回锚均不成立。",
+   "cite_keys": [
+    "vida_bwe::k-camp-14",
+    "vida_bwe::k-macro-01",
+    "vida_bwe::#t-04"
+   ],
+   "cite_verified": true,
+   "built_at": 1796205069,
+   "card_version": "0415d6a2fe3d"
+  }
+ ],
+ "built_at": 1796250318
+}

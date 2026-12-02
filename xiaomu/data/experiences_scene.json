@@ -1,0 +1,121 @@
+{
+ "slug": "xiaomu",
+ "n": 7,
+ "notes": [
+  {
+   "scope": "scene:depeg",
+   "scenario": "depeg",
+   "scenario_name": "稳定币脱锚",
+   "focus": null,
+   "trigger": "遇到「稳定币脱锚」这类事件",
+   "action": "脱锚稳定币的LP/恐慌抄底→回避；不受牵连的稳定币/合规资金通道→持有并迁移；BTC→分批配置；CRCL等合规稳定币发行商→长期布局",
+   "boundary": "（他的资料里没有明确讲过失效条件）",
+   "cite_keys": [
+    "xiaomu::#t-07",
+    "xiaomu::#t-08",
+    "xiaomu::MM-06"
+   ],
+   "cite_verified": true,
+   "built_at": 1796249335,
+   "card_version": "d75b6ed357cf"
+  },
+  {
+   "scope": "scene:exchange",
+   "scenario": "exchange",
+   "scenario_name": "交易所暴雷",
+   "focus": null,
+   "trigger": "遇到「交易所暴雷」这类事件",
+   "action": "出险交易所内资产→尽快提走、提对地址；出险所平台币→回避；BTC→避险配置；USDT→港卡/美股路径→预先打通出金通道",
+   "boundary": "交易所暴雷的失效前提：高息揽储（利息远超美联储基准，如5.6%）长期施行后突然暂停，说明可能已付不起高昂利息、资金恶化；同时平台自有资产大量集中于自家平台币（如FTX的FTT/SOL），且挪用用户资产——在发生挤兑前外部无法验证。他明确表示只有'交易所跑路'是无法通过止盈止损防御的唯一失效条件（2025-04-02）",
+   "cite_keys": [
+    "xiaomu::#t-13",
+    "xiaomu::#t-07",
+    "xiaomu::#t-09"
+   ],
+   "cite_verified": true,
+   "built_at": 1796249092,
+   "card_version": "e1b50a781cad"
+  },
+  {
+   "scope": "scene:crash",
+   "scenario": "crash",
+   "scenario_name": "黑天鹅闪崩",
+   "focus": null,
+   "trigger": "遇到「黑天鹅闪崩」这类事件",
+   "action": "存储芯片股（美光、闪迪、铠侠、三星、海力士）→闪崩白菜价时买入；高毛利大科技（如META）→暴跌后用约1/5仓小仓买入；SPY/QQQ指数配置→提上日程、逐步配置；合约杠杆/加密→回避",
+   "boundary": "两个失效条件：一是手里没有25-30%现金和机动资金、满仓被套时，不套现遇到黑天鹅啥也落不下，此打法无从执行；二是若闪崩不是恐慌错杀而是基本面趋势性转坏（如他眼中'诈骗市场'式的全线崩盘），则不该抄底硬干，更不能上杠杆（2025-11-05 #t-10、2026-06-21 #t-01、2026-09-09 #t-10）",
+   "cite_keys": [
+    "xiaomu::MM-05",
+    "xiaomu::MM-03"
+   ],
+   "cite_verified": true,
+   "built_at": 1796248225,
+   "card_version": "fb723e94c0be"
+  },
+  {
+   "scope": "scene:etf",
+   "scenario": "etf",
+   "scenario_name": "ETF / 机构进场",
+   "focus": null,
+   "trigger": "遇到「ETF / 机构进场」这类事件",
+   "action": "$sbet→做多；$mstr→做多；ETH→做多；$OWL→回避",
+   "boundary": "若贝莱德等机构的ETF出现资产被盗/被清空，或机构因赎回潮被迫抛售（限制260亿美元基金赎回、创纪录7.9%赎回申请），则“机构只买不卖、筹码持续被提走”的前提不成立；资金面上若连续数月无ETF净流入且提币停止，则视为资金面转向。",
+   "cite_keys": [
+    "xiaomu::#t-08",
+    "xiaomu::#t-12",
+    "xiaomu::MM-02"
+   ],
+   "cite_verified": true,
+   "built_at": 1796248135,
+   "card_version": "0aae69fc4b07"
+  },
+  {
+   "scope": "scene:macro",
+   "scenario": "macro",
+   "scenario_name": "宏观冲击（加息/数据超预期）",
+   "focus": null,
+   "trigger": "遇到「宏观冲击（加息/数据超预期）」这类事件",
+   "action": "BTC→做多，暴跌加仓；土狗/短线meme→照常参与；BTC空单→回避做空",
+   "boundary": "未提及——他从未给出'无脑做多btc'在何种价格、时间或资金面条件下失效的边界；仅在2025-01-15提到数据火热可能吓到btc短期价格，但未视为做法失效",
+   "cite_keys": [
+    "xiaomu::#t-08",
+    "xiaomu::#t-13",
+    "xiaomu::#t-12"
+   ],
+   "cite_verified": true,
+   "built_at": 1796247277,
+   "card_version": "a5fb21a52f91"
+  },
+  {
+   "scope": "scene:liquidation",
+   "scenario": "liquidation",
+   "scenario_name": "插针与连环清算",
+   "focus": null,
+   "trigger": "遇到「插针与连环清算」这类事件",
+   "action": "BTC→只做多；行情差则不玩；强势币→涨且爆仓额线性增时买；指数增时卖；shitcoin空单→逐笔设置止盈止损；FIL→回避做空",
+   "boundary": "价格上涨时，若爆仓单金额由线性增加转为指数增加，买入逻辑失效并应卖出；强势币进入价格下跌阶段则不做。片段未给绝对价格、持有时限或资金费率阈值。",
+   "cite_keys": [
+    "xiaomu::#t-07"
+   ],
+   "cite_verified": true,
+   "built_at": 1796247192,
+   "card_version": "9caca4d3e9b2"
+  },
+  {
+   "scope": "scene:liquidation",
+   "scenario": "liquidation",
+   "scenario_name": "插针与连环清算",
+   "focus": "WLFI",
+   "trigger": "遇到「插针与连环清算」，标的涉及 WLFI",
+   "action": "WLFI（高倍多单）→回避/先降杠杆；WLFI（插针后追空）→卖出/平多；WLFI（上涨中爆仓平稳增加）→买入；WLFI（裸空）→回避",
+   "boundary": "仓位爆仓价离现价太近又未逐仓预挂止损时，方向判对也会被单针清掉：他2025-10-11认定大饼到不了10.6，结果插到10.3，160万U爆光；且“爆仓金额指数增加＝插针结束”只适用于强势币上涨段，下跌段他明确不做",
+   "cite_keys": [
+    "xiaomu::#t-07"
+   ],
+   "cite_verified": true,
+   "built_at": 1796205071,
+   "card_version": "787ee08b2319"
+  }
+ ],
+ "built_at": 1796250320
+}

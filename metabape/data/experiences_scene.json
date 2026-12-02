@@ -1,0 +1,41 @@
+{
+ "slug": "metabape",
+ "n": 2,
+ "notes": [
+  {
+   "scope": "scene:depeg",
+   "scenario": "depeg",
+   "scenario_name": "稳定币脱锚",
+   "focus": null,
+   "trigger": "遇到「稳定币脱锚」这类事件",
+   "action": "脱锚的小市值稳定币→买入；BTC/脱锚币杠杆对→做空BTC；OLP/套利新仓位→暂停进场；USDT/USDC 价差套利→回避",
+   "boundary": "若脱锚稳定币市值大到交易所兜不住、迟迟不回锚，买入+做空BTC的组合不成立；另若费率差持续不了几天而U汇率反转，价差套利仓要含泪止损",
+   "cite_keys": [
+    "metabape::#t-14",
+    "metabape::MM-02",
+    "metabape::#t-05"
+   ],
+   "cite_verified": true,
+   "built_at": 1796247853,
+   "card_version": "641e122965d6"
+  },
+  {
+   "scope": "scene:liquidation",
+   "scenario": "liquidation",
+   "scenario_name": "插针与连环清算",
+   "focus": null,
+   "trigger": "遇到「插针与连环清算」这类事件",
+   "action": "$PAXG / $XAUT→回避高杠杆；$WTI / $BRENTOIL→套利主战场；爆仓大哥的清算残骸→抄底清扫战场；妖币费率套利→轻仓浅套",
+   "boundary": "用 $XAUT 和 $PAXG 做对冲不能开满50倍高杠杆，因为 $PAXG 全网插针已发生多次，高杠杆最终结局不妙",
+   "cite_keys": [
+    "metabape::MM-01",
+    "metabape::MM-02",
+    "metabape::#art-02-1"
+   ],
+   "cite_verified": true,
+   "built_at": 1796246764,
+   "card_version": "63995b1936f2"
+  }
+ ],
+ "built_at": 1796250316
+}

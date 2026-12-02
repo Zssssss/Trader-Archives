@@ -1,0 +1,91 @@
+{
+ "slug": "web3feng",
+ "n": 5,
+ "notes": [
+  {
+   "scope": "scene:crash",
+   "scenario": "crash",
+   "scenario_name": "黑天鹅闪崩",
+   "focus": null,
+   "trigger": "遇到「黑天鹅闪崩」这类事件",
+   "action": "USD1等头部大所理财→持有、备作抄底弹药；山寨与VC币→回避或低杠杆做空；DeFi协议→回避；现货主流（TON、质押ETH）→扛住不动",
+   "boundary": "（他的资料里没有明确讲过失效条件）",
+   "cite_keys": [
+    "web3feng::#t-08",
+    "web3feng::#t-06",
+    "web3feng::MM-05"
+   ],
+   "cite_verified": true,
+   "built_at": 1796250096,
+   "card_version": "c1a0a2ee9fca"
+  },
+  {
+   "scope": "scene:liquidation",
+   "scenario": "liquidation",
+   "scenario_name": "插针与连环清算",
+   "focus": null,
+   "trigger": "遇到「插针与连环清算」这类事件",
+   "action": "BTC→作为资金沉淀的观察对象，不看山寨看它；ETH→只盯清算线，不参与接刀；CRV / AAVE 链上清算仓→回避，不承接被清算的抵押品；山寨与妖币→回避，不碰",
+   "boundary": "BTC不先砸、资金没从山寨抽离，插针链条就不启动；若清算盘改走OTC打折加锁仓、没直接砸向二级市场，连环清算的冲击也不成立。",
+   "cite_keys": [
+    "web3feng::#t-08",
+    "web3feng::MM-05"
+   ],
+   "cite_verified": true,
+   "built_at": 1796250084,
+   "card_version": "f097acdb77d3"
+  },
+  {
+   "scope": "scene:exchange",
+   "scenario": "exchange",
+   "scenario_name": "交易所暴雷",
+   "focus": null,
+   "trigger": "遇到「交易所暴雷」这类事件",
+   "action": "交易所内现货与U→提走，转自托管；山寨币→减仓、回避；所内生息、借贷仓位→撤出，不加仓",
+   "boundary": "如果交易所拿出可核验的储备证明和救助方，并且提现恢复顺畅（不再几小时Pending）、资金转为净流入，就不必无条件清仓；他自己在Bybit事件里也说再玩一个月，但只做短线、不留仓过夜。",
+   "cite_keys": [
+    "web3feng::MM-05",
+    "web3feng::#t-02",
+    "web3feng::#t-03"
+   ],
+   "cite_verified": true,
+   "built_at": 1796250071,
+   "card_version": "e666cfc90786"
+  },
+  {
+   "scope": "scene:etf",
+   "scenario": "etf",
+   "scenario_name": "ETF / 机构进场",
+   "focus": null,
+   "trigger": "遇到「ETF / 机构进场」这类事件",
+   "action": "BTC→做多；ETH→做多；SOL→观察；ETF落地后再评估；APT→暴跌时左侧关注",
+   "boundary": "若只有诉讼胜诉、但SEC尚未批准ETF，则不能视为机构增量资金已经落地。",
+   "cite_keys": [
+    "web3feng::#t-09",
+    "web3feng::#t-08",
+    "web3feng::#t-06"
+   ],
+   "cite_verified": true,
+   "built_at": 1796246188,
+   "card_version": "a075ced5e357"
+  },
+  {
+   "scope": "scene:depeg",
+   "scenario": "depeg",
+   "scenario_name": "稳定币脱锚",
+   "focus": null,
+   "trigger": "遇到「稳定币脱锚」这类事件",
+   "action": "USDC→脱锚后抄底；USDT→脱锚后抄底，等回升；USD1→作为最安全的稳定币持有/关注；USDE→回避",
+   "boundary": "这套做法成立的前提，是标的底层有透明、可追溯的真实收益，并且‘0.9以下时间不多’这个经验成立；如果价格长时间回不到0.9上方，说明是结构性挤兑而不是恐慌砸针，或者标的是算法型、叙事型算稳（他2022年抄底UST后归零），这套做法就不成立。",
+   "cite_keys": [
+    "web3feng::#t-09",
+    "web3feng::MM-05",
+    "web3feng::#t-06"
+   ],
+   "cite_verified": true,
+   "built_at": 1796135255,
+   "card_version": "6e5ba1c908ab"
+  }
+ ],
+ "built_at": 1796250319
+}

@@ -1,0 +1,170 @@
+{
+ "schema": 3,
+ "version": "5cf4b3476bdf",
+ "as_of": null,
+ "focus": null,
+ "corpus": {
+  "n_docs": 684,
+  "date_from": "2025-01-05",
+  "date_to": "2026-09-25"
+ },
+ "scenario": "liquidation",
+ "scenario_name": "插针与连环清算",
+ "slug": "yourquantguy",
+ "name": "yourQuantGuy",
+ "handle": "@yourQuantGuy",
+ "situation": [
+  {
+   "label": "市场本质",
+   "text": "插针连环清算时被强平的仓位由其他交易者接走；流动性不足则穿仓，损失由券商承担或追债，但Hyperliquid类DEX无法追责用户（2026-04-08 #t-09）"
+  },
+  {
+   "label": "资金流向",
+   "text": "做市池（LLP/HLP）作为对手盘吸收清算损失，Lighter LLP约100% APR远高于HLP的12%，高收益背后可能是承担这类尾部风险（2025-06-09 #t-02）"
+  },
+  {
+   "label": "动手前核实",
+   "text": "核实订单簿深度与审计状态：高taker费→无taker→无成交→无深度；审计未出的LLP池绝对不碰（2025-06-09 #t-02）"
+  }
+ ],
+ "watch": [
+  {
+   "item": "订单簿深度与点差",
+   "why": "清算级流动性不足才会穿仓，薄簿子插针时最先被打穿"
+  },
+  {
+   "item": "撮合系统稳定性",
+   "why": "价差套利机会只有在撮合稳定快速时才可被捕捉"
+  },
+  {
+   "item": "LLP/HLP池子盈亏",
+   "why": "池子是连环清算的对手盘，插针直接吃掉池子本金"
+  },
+  {
+   "item": "taker费率与活跃度",
+   "why": "高taker费没人吃单，做市挂单填不上、流动性枯竭"
+  }
+ ],
+ "targets": [
+  {
+   "asset": "未审计的做市池（Lighter LLP类）",
+   "action": "回避存入",
+   "logic": "插针时池子被动接清算单，穿仓损失直接砸在池子本金上，审计未出绝不碰（2025-06-09 #t-02）",
+   "priority": "回避"
+  },
+  {
+   "asset": "无法追责用户的DEX重仓敞口",
+   "action": "回避",
+   "logic": "Hyperliquid无法找到用户追责，连环清算穿仓后无人兜底损失（2026-04-08 #t-09）",
+   "priority": "回避"
+  },
+  {
+   "asset": "BTC在Lighter的maker做市",
+   "action": "谨慎继续",
+   "logic": "BTC流动性足、磨损低至万0.085，但插针时挂单会被清算流扫过（2025-10-06 #t-05）",
+   "priority": "中"
+  },
+  {
+   "asset": "流动性好的大所跨所价差套利",
+   "action": "捕捉插针价差",
+   "logic": "只有流动性、深度、撮合都足够好的交易所，套利机会才真正可被捕捉（2025-11-15 #t-04）",
+   "priority": "高"
+  }
+ ],
+ "invalidation": {
+  "text": "\"不碰做市池\"的前提是审计未出——他自己说审计不代表安全，但没审计绝对不碰；若审计报告已发布且池子有穿仓兜底安排，这条回避边界不再成立。至于插针后具体的入场价位、时间窗口，他的资料里没有给出失效条件。",
+  "evidence": "（2025-06-09 #t-02）",
+  "verified": true
+ },
+ "exp_refs": [],
+ "exp_candidates": [],
+ "gaps": "片段未覆盖：插针发生时的具体入场价位与时机判断、止损线设置、保险基金/ADL（自动减仓）机制的细节、连环清算下的仓位规模管理，以及稳定币脱锚与插针叠加时的应对（仅有标题提及未见正文）。",
+ "evidence_count": 12,
+ "evidence": [
+  {
+   "date": "2026-08-17",
+   "anchor": "#t-09",
+   "title": "#t-09 3.3 反女巫、稳定币脱锚与脚本风险提示 · Lighter做市商积分惨案",
+   "text": "How many points does 16% of all BTC maker volume on @Lighter_xyz Robinhood get you?\n - standard account\n - organic market making on BTC (not self-trading)\n - $11.6M BTC maker volume in the last 24 hours\n - 16% of all BTC maker volume on Lighter\nEarned: 2 points 💀\nDon’t be like me.",
+   "score": 8.151
+  },
+  {
+   "date": "2026-04-08",
+   "anchor": "#t-09",
+   "title": "#t-09 3.3 反女巫、稳定币脱锚与脚本风险提示 · 链上清算与穿仓风险解析",
+   "text": "@limxn6 对手盘被清算时，仓位会被市场上其他的交易者接走，如果因为清算时流动性不足而穿仓了，由券商负责承担损失或追债。\nhyperliquid无法做到这一点是因为无法找到用户追责，而传统金融里的券商可以。",
+   "score": 7.214
+  },
+  {
+   "date": "2026-08-14",
+   "anchor": "#t-04",
+   "title": "#t-04 2.1 edgeX 200K 帕拉梅拉与 Lighter 年度战役",
+   "text": "@xuanotw @Lighter_xyz 做市，给大家提供流动性",
+   "score": 7.091
+  },
+  {
+   "date": "2025-09-22",
+   "anchor": "#t-05",
+   "title": "#t-05 2.2 六大 Perp DEX 开源做市脚本大全 · 负费率与流动性困境",
+   "text": "Negative fees are great. I’m building strategies on grvt, and the problem is the low volume. Partially because grvt is still new, partially because the taker fees are high while other exchanges are going for zero fees. High taker fees -> no taker -> no volume -> no maker order filled -> negative fees doesn’t matter. Would love to hear your thoughts on this.…",
+   "score": 6.331
+  },
+  {
+   "date": "2026-08-16",
+   "anchor": "#t-04",
+   "title": "#t-04 2.1 edgeX 200K 帕拉梅拉与 Lighter 年度战役 · 积分系统变动风控提醒",
+   "text": "补充一句：创收无可厚非，但希望 @Lighter_xyz 以后在对积分系统作出这么重大的改变时，能通知社区。毕竟免费账户的maker也是给交易所提供流动性的，直接一刀切不给积分，对用免费账户做市预估的收益也有很大的影响。",
+   "score": 6.056
+  },
+  {
+   "date": "2026-06-15",
+   "anchor": "#t-14",
+   "title": "#t-14 5.2 前对冲基金视角、防骗打假与开源精神 · 吐槽币圈无脑夸张宣传文案",
+   "text": "@0xCheshire 怎么现在还有人在发这种脑残文案？不就是赌狗自己的钱赌完了还拿用户的钱去赌结果爆仓了吗？\n这和“我在2017年初被迫以10万美金的价格清算了100个比特币，如果留到现在，价值600万美金”有什么不一样？",
+   "score": 5.631
+  },
+  {
+   "date": "2025-05-21",
+   "anchor": "#t-11",
+   "title": "#t-11 4.2 百万美金 DeFi 实盘日志与 Pre-IPO 避坑 · Huma跨境支付垫资逻辑详解",
+   "text": "有很多人说 Huma 存款限额是因为没有足够的市场和需求去有效地运用资金，但我看好 Huma Finance 反而是因为它背后的潜在市场。这个市场究竟有多大呢？\nHuma 主要的业务是提供即时流动性解决方案。提供即时流动性的主要对象是 跨境支付机构。\n🔍 为什么这些机构需要“即时流动性”？\n跨境支付机构本质上是资金中介，它们帮助企业或个人在不同国家之间转账、兑换货币。流程中经常涉及到账户预留、对账结算、资金清算等步骤，这些步骤导致它们有“资金空档期”（settlement delay）：\n🧭 举个例子说明：\n一位用户在美国用一个支付机构给家人汇款到泰国。\n美国端收到了钱（比如 $1000），但这笔钱要等一段时间（比如 2~3 天）才能清算、对账完成。\n支付机构为了这种“即时到账”的用户体验，就需要先垫资在泰国…",
+   "score": 5.484
+  },
+  {
+   "date": "2025-11-15",
+   "anchor": "#t-04",
+   "title": "#t-04 2.1 edgeX 200K 帕拉梅拉与 Lighter 年度战役 · edgeX 2个月赚20万刀复盘(下)",
+   "text": "【深度长文】《2个月，我在 edgeX 撸了一辆帕拉梅拉(下) | How I Made $200k with edgeX in 60 Days (Part II)》\nScroll down for the English version. 在上一篇，我已经提到，我的大部分利润来自于在 @edgeX_exchange 跨所价差套利。在这里我想再次强调：跨所价差套利不是交易所的 bug，而是只有在交易所做得足够好的情况下才会出现的 feature。只有当一个交易所具备： 足够的流动性 足够的订单簿深度 稳定快速的撮合系统 套利的机会才真正“可被捕捉”。 大家常说币安是宇宙第一所，但事实也是——即使我在多个中心化交易所都有负手续费的做市商账户，币安仍然是我套利交易量最高的交易所。所以…",
+   "score": 5.43
+  },
+  {
+   "date": "2025-10-14",
+   "anchor": "#t-05",
+   "title": "#t-05 2.2 六大 Perp DEX 开源做市脚本大全 · Extended对冲脚本开源更新",
+   "text": "[开源脚本更新 | 新增 Extended <> Lighter 对冲模式 | 磨损 0.01%] \nExtended 邀请链接 (10%手续费减免，积分加成): \n另外，总奖金高达 $7,0000 的社群专属活动也将在不到24小时后结束了（北京时间10月15日早上8点），目前总交易量已解锁第二档奖励，排名前150名的最低奖励为 $175，使用我的邀请链接即可参加。\nExtended 和 Lighter 的对冲模式已正式加入脚本。我自己也做了测试，根据每次下单的金额，磨损在 0.008% - 0.015% 之间。每单越小，磨损越小，但交易量刷得也慢，主要是因为 Extended 的流动性和交易量还不大，但也说明交易所还在早期，现在是刷分的最好时机。\n测试结果：\n - 耗时：3小时\n - 交易量：$300k…",
+   "score": 5.377
+  },
+  {
+   "date": "2025-06-09",
+   "anchor": "#t-02",
+   "title": "#t-02 1.2 RWA 永续、资金费率与 Pendle 收益 · Lighter 白皮书与 LLP 收益分析",
+   "text": "百万美金 DeFi 记录 - Day 12\n这几天账户没啥新操作，继续稳定生息。\n周末读了 @Lighter_xyz 的白皮书，今天来简单分享一下。总体来看，又是一个挺有意思的项目 - 有意思的点在于 Lighter 上的永续合约是 0 手续费，不管是taker还是maker。\n我对 perp DEX 本身兴趣不大，但对它的 LLP（做市池）很感兴趣，类似于 Hyperliquid 的 HLP。LLP 为 Lighter 提供流动性并承担对手盘，目前 APR 约 100%，而 HLP 仅 12%，所以我想搞清楚这个收益差的背后驱动。\n先说结论：\n1. 我暂时不会存 LLP，因为项目还在审计中，报告还没出。审计不代表安全，但没审计绝对不碰。\n2. 没有找到关于 LLP 的详细介绍，我猜测高 APR 的原因是项目…",
+   "score": 5.349
+  },
+  {
+   "date": "2026-08-14",
+   "anchor": "#t-04",
+   "title": "#t-04 2.1 edgeX 200K 帕拉梅拉与 Lighter 年度战役 · Lighter积分与做市策略",
+   "text": "[ Robinhood 链上 Lighter 2500万u 的 LIT 激励 ]\n@Lighter_xyz 终于又开积分了，但算不上是S3，因为主网没有积分，只有Robinhood链上的Lighter才有积分。\nRobinhood链上的Lighter和主网是完全独立的，流动性极差，点差极高，所以逼得我只能去做市了，为你们提供流动性。\n这次的积分分为两部分：\n - 实时显示的积分。只要有交易活动，用户就可以实时看到自己的积分在增加。\n - 每周五一次的额外积分。和以前一样，每周五再给每个用户空投一次积分。\n另外，在Robinhood钱包app里进行的交易有双倍积分，只不过就是得手动交易了，所以我还是选择了用API进行做市。\n说实话，参与其他一些perp dex还不如参与Lighter的这次积分，至少1100万的…",
+   "score": 5.294
+  },
+  {
+   "date": "2025-10-06",
+   "anchor": "#t-05",
+   "title": "#t-05 2.2 六大 Perp DEX 开源做市脚本大全 · Lighter 低磨损刷量策略",
+   "text": "[Lighter 新策略 | 磨损 0.00085%]\n从5月份接触了 Lighter 之后，我就一直在 Lighter 上跑策略，以盈利为目的，顺便拿积分，一直都没有刻意地去刷分。\n目前积分有3000分，盈利六位数，但眼看着积分的价值水涨船高，甚至有追上策略本身的盈利的意思。我终于忍不住写了一个以 Lighter 这个交易所自有的特点为出发点的刷量策略，整体的目标的是低磨损，maker单，高频大量。\n目前跑了30小时左右，过去24小时用1万u本金跑了$51M的交易量，占 Lighter 上BTC交易额的1%，磨损440u，磨损率 0.00085%，也就是万0.085。从右边的图里也可以看出，磨损是稳定的，而不是大起大落最后靠运气拿到这么低的磨损率。\n这个策略的缺点是，1. 标的选的是BTC，因为流动性足，但…",
+   "score": 5.185
+  }
+ ],
+ "built_at": 1796249185
+}

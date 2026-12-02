@@ -1,0 +1,198 @@
+{
+ "built_at": 1796215013,
+ "n": 17,
+ "kols": {
+  "0xcryptowizard": {
+   "name": "0xWizard",
+   "handle": "@0xcryptowizard",
+   "n": 7,
+   "types": {
+    "风控仓位": 3,
+    "标的筛选": 3,
+    "执行纪律": 1
+   }
+  },
+  "0xmagnolia": {
+   "name": "magnolia",
+   "handle": "@0xmagnolia",
+   "n": 9,
+   "types": {
+    "标的筛选": 3,
+    "择时周期": 2,
+    "风控仓位": 3,
+    "信息工具": 1
+   }
+  },
+  "0xsun": {
+   "name": "0xSun",
+   "handle": "@0xSunNFT",
+   "n": 9,
+   "types": {
+    "标的筛选": 3,
+    "择时周期": 2,
+    "信息工具": 1,
+    "风控仓位": 3
+   }
+  },
+  "17zxhold": {
+   "name": "5块的糖",
+   "handle": "@17zxhold",
+   "n": 9,
+   "types": {
+    "风控仓位": 4,
+    "择时周期": 2,
+    "执行纪律": 1,
+    "信息工具": 1,
+    "标的筛选": 1
+   }
+  },
+  "agintender": {
+   "name": "agintender",
+   "handle": "@agintender",
+   "n": 9,
+   "types": {
+    "风控仓位": 4,
+    "择时周期": 1,
+    "信息工具": 1,
+    "识别证伪": 1,
+    "其他": 1,
+    "标的筛选": 1
+   }
+  },
+  "cj": {
+   "name": "cj",
+   "handle": "@cj",
+   "n": 9,
+   "types": {
+    "标的筛选": 3,
+    "风控仓位": 3,
+    "其他": 1,
+    "择时周期": 2
+   }
+  },
+  "coolish": {
+   "name": "paulwei",
+   "handle": "@coolish",
+   "n": 7,
+   "types": {
+    "择时周期": 2,
+    "风控仓位": 2,
+    "执行纪律": 1,
+    "识别证伪": 1,
+    "信息工具": 1
+   }
+  },
+  "kuigas": {
+   "name": "丰密",
+   "handle": "@KuiGas",
+   "n": 9,
+   "types": {
+    "标的筛选": 2,
+    "择时周期": 3,
+    "执行纪律": 1,
+    "信息工具": 1,
+    "识别证伪": 2
+   }
+  },
+  "metabape": {
+   "name": "Meta 猿 🦍",
+   "handle": "@Metabape",
+   "n": 7,
+   "types": {
+    "识别证伪": 1,
+    "风控仓位": 2,
+    "执行纪律": 3,
+    "择时周期": 1
+   }
+  },
+  "michael-liu": {
+   "name": "michael-liu",
+   "handle": "@michael-liu",
+   "n": 6,
+   "types": {
+    "标的筛选": 1,
+    "信息工具": 1,
+    "择时周期": 2,
+    "风控仓位": 2
+   }
+  },
+  "thankucrypto": {
+   "name": "allincrypto 熬鹰资本 🇨🇳",
+   "handle": "@thankUcrypto",
+   "n": 9,
+   "types": {
+    "风控仓位": 4,
+    "择时周期": 3,
+    "其他": 1,
+    "执行纪律": 1
+   }
+  },
+  "vida_bwe": {
+   "name": "Vida",
+   "handle": "@Vida_BWE",
+   "n": 7,
+   "types": {
+    "其他": 2,
+    "风控仓位": 2,
+    "标的筛选": 2,
+    "执行纪律": 1
+   }
+  },
+  "wallstreet0name": {
+   "name": "华尔街没有名字",
+   "handle": "@WallStreet0Name",
+   "n": 9,
+   "types": {
+    "信息工具": 1,
+    "择时周期": 3,
+    "风控仓位": 3,
+    "标的筛选": 1,
+    "执行纪律": 1
+   }
+  },
+  "web3feng": {
+   "name": "风无向🦅",
+   "handle": "@Web3Feng",
+   "n": 9,
+   "types": {
+    "识别证伪": 2,
+    "执行纪律": 3,
+    "风控仓位": 2,
+    "信息工具": 1,
+    "标的筛选": 1
+   }
+  },
+  "xiaomu": {
+   "name": "xiaomu",
+   "handle": "@xiaomu",
+   "n": 9,
+   "types": {
+    "标的筛选": 5,
+    "择时周期": 2,
+    "风控仓位": 2
+   }
+  },
+  "yourquantguy": {
+   "name": "yourQuantGuy",
+   "handle": "@yourQuantGuy",
+   "n": 9,
+   "types": {
+    "风控仓位": 3,
+    "执行纪律": 3,
+    "标的筛选": 2,
+    "择时周期": 1
+   }
+  },
+  "ztzzbtc": {
+   "name": "ZTZZ ฿",
+   "handle": "@ZTZZBTC",
+   "n": 6,
+   "types": {
+    "识别证伪": 1,
+    "标的筛选": 3,
+    "风控仓位": 1,
+    "择时周期": 1
+   }
+  }
+ }
+}

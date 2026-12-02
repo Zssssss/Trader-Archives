@@ -1,0 +1,24 @@
+{
+ "slug": "yourquantguy",
+ "n": 1,
+ "notes": [
+  {
+   "scope": "scene:liquidation",
+   "scenario": "liquidation",
+   "scenario_name": "插针与连环清算",
+   "focus": null,
+   "trigger": "遇到「插针与连环清算」这类事件",
+   "action": "未审计的做市池（Lighter LLP类）→回避存入；无法追责用户的DEX重仓敞口→回避；BTC在Lighter的maker做市→谨慎继续；流动性好的大所跨所价差套利→捕捉插针价差",
+   "boundary": "\"不碰做市池\"的前提是审计未出——他自己说审计不代表安全，但没审计绝对不碰；若审计报告已发布且池子有穿仓兜底安排，这条回避边界不再成立。至于插针后具体的入场价位、时间窗口，他的资料里没有给出失效条件。",
+   "cite_keys": [
+    "yourquantguy::#t-09",
+    "yourquantguy::MM-02",
+    "yourquantguy::#t-05"
+   ],
+   "cite_verified": true,
+   "built_at": 1796249185,
+   "card_version": "5cf4b3476bdf"
+  }
+ ],
+ "built_at": 1796250320
+}

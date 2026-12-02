@@ -1,0 +1,109 @@
+{
+ "slug": "thankucrypto",
+ "n": 6,
+ "notes": [
+  {
+   "scope": "scene:breakout",
+   "scenario": "breakout",
+   "scenario_name": "主升浪启动",
+   "focus": null,
+   "trigger": "遇到「主升浪启动」这类事件",
+   "action": "BTC→右侧突破后加满做多；ETH→通道打开后追多；DOGE 等Meme→做多吃主升浪，不逆势做空；ZEC→不追空，最多小仓试压力位",
+   "boundary": "均线跌破、巨鲸离场信号出现，或走势不对时，第一时间砍单止损",
+   "cite_keys": [
+    "thankucrypto::T-1693239723358359778",
+    "thankucrypto::T-2091124737485451455",
+    "thankucrypto::T-1875790996157649183"
+   ],
+   "cite_verified": true,
+   "built_at": 1796249996,
+   "card_version": "59337092832a"
+  },
+  {
+   "scope": "scene:exchange",
+   "scenario": "exchange",
+   "scenario_name": "交易所暴雷",
+   "focus": null,
+   "trigger": "遇到「交易所暴雷」这类事件",
+   "action": "交易所内资产→立刻提币到自托管；暂停充提的交易所内代币→AI每秒监控充提状态，恢复那一秒做空；场内资金→出金落袋；高风险山寨/生态代币→裸空对冲",
+   "boundary": "（他的资料里没有明确讲过失效条件）",
+   "cite_keys": [
+    "thankucrypto::T-1635120700133634050",
+    "thankucrypto::W-wb_20231218_0540",
+    "thankucrypto::T-2024425459702784050"
+   ],
+   "cite_verified": true,
+   "built_at": 1796246594,
+   "card_version": "298758c37efe"
+  },
+  {
+   "scope": "scene:macro",
+   "scenario": "macro",
+   "scenario_name": "宏观冲击（加息/数据超预期）",
+   "focus": null,
+   "trigger": "遇到「宏观冲击（加息/数据超预期）」这类事件",
+   "action": "现有持仓（多单）→数据公布前先平/落袋避险；比特币→利空落地跌不动且突破前高时，平空追多；山寨币→数据前回避，利空落地跌不动再博补涨；黄金XAU/原油→仅作信号观察，不直接操作",
+   "boundary": "当加息/利空落地后价格不跌反而突破近期高点（如大饼突破前一日77000高点），看空逻辑即失效，应损空单转多；此时小级别利空不再大于宏观不确定",
+   "cite_keys": [
+    "thankucrypto::W-wb_20221006_0031",
+    "thankucrypto::T-1778198203663552520",
+    "thankucrypto::W-wb_20221003_0019"
+   ],
+   "cite_verified": true,
+   "built_at": 1796246292,
+   "card_version": "2a163626efb2"
+  },
+  {
+   "scope": "scene:etf",
+   "scenario": "etf",
+   "scenario_name": "ETF / 机构进场",
+   "focus": null,
+   "trigger": "遇到「ETF / 机构进场」这类事件",
+   "action": "BTC→事件情绪发酵时右侧追突破；ETH→ETF利好期回避做多；BTC→ETF事件驱动上涨结束即止盈；MSTR/财库公司相关→爆雷抛售阶段等待而非接飞刀",
+   "boundary": "灰度案SEC可在45日内继续上诉，期间贝莱德为首的ETF仍需等待灰度案完结，众多ETF申请结果可能延至10月",
+   "cite_keys": [
+    "thankucrypto::T-1995501822782607618",
+    "thankucrypto::T-2059223158105026576",
+    "thankucrypto::T-1696732109011034241"
+   ],
+   "cite_verified": true,
+   "built_at": 1796245935,
+   "card_version": "4575d6c00888"
+  },
+  {
+   "scope": "scene:liquidation",
+   "scenario": "liquidation",
+   "scenario_name": "插针与连环清算",
+   "focus": null,
+   "trigger": "遇到「插针与连环清算」这类事件",
+   "action": "合约仓位→逐仓+止损+移出多余保证金；BTC/ETH→滞涨时先观望；高波动MEME币→等换线后借空头爆仓流动性顺势多；盘前/流动性差的品种→回避",
+   "boundary": "未设固定止损、以强平/爆仓作为最终止损；关键插针位若不果断止损（如成本64.075处以2349一线损）会被后续剧烈插针与连环清算放大幅回撤",
+   "cite_keys": [
+    "thankucrypto::T-1978507776960954544",
+    "thankucrypto::T-1705135388015403026",
+    "thankucrypto::T-2046414160641372310"
+   ],
+   "cite_verified": true,
+   "built_at": 1796245850,
+   "card_version": "d8fbec6da866"
+  },
+  {
+   "scope": "scene:depeg",
+   "scenario": "depeg",
+   "scenario_name": "稳定币脱锚",
+   "focus": null,
+   "trigger": "遇到「稳定币脱锚」这类事件",
+   "action": "LUNA→顺势做空；USDC→参与挤兑套利；MSTX→回避做多，先看盘前；ETH→观望",
+   "boundary": "这套顺势做空与挤兑套利只在恐慌延续、流动性充足时成立；若目标标的走强、快速回锚，并拉回10.11位置重新跟随美股节奏，就止损跑路，不再硬扛。",
+   "cite_keys": [
+    "thankucrypto::T-1635120700133634050",
+    "thankucrypto::T-2062939766572953655",
+    "thankucrypto::T-1983583700127527165"
+   ],
+   "cite_verified": true,
+   "built_at": 1796217967,
+   "card_version": "29c6515b823f"
+  }
+ ],
+ "built_at": 1796250318
+}

@@ -1,0 +1,122 @@
+{
+ "slug": "agintender",
+ "n": 7,
+ "notes": [
+  {
+   "scope": "scene:etf",
+   "scenario": "etf",
+   "scenario_name": "ETF / 机构进场",
+   "focus": null,
+   "trigger": "遇到「ETF / 机构进场」这类事件",
+   "action": "市场本质：他把ETF与机构进场视为定向流动性，而非无差别山寨行情。（2025-12-12 #art-62）；资金流向：他判断机构资金会走现货ETF、合规稳定币和代币化基金。（2025-12-12 #art-62）；动手前核实：他明确区分ETF与DAT，不把两类产品结构混同。（2025-09-16 #t-09）",
+   "boundary": "（他的资料里没有明确讲过失效条件）",
+   "cite_keys": [
+    "agintender::#art-62-1",
+    "agintender::#art-04-1",
+    "agintender::#t-09"
+   ],
+   "cite_verified": true,
+   "built_at": 1796249794,
+   "card_version": "283e9283553f"
+  },
+  {
+   "scope": "scene:exchange",
+   "scenario": "exchange",
+   "scenario_name": "交易所暴雷",
+   "focus": null,
+   "trigger": "遇到「交易所暴雷」这类事件",
+   "action": "CEX内自有资产→第一时间验证提币通道；HYPE（Hyperliquid）→作为透明替代交易渠道；平台币（如BNB）→回避；合约套保→用套保锁住被卡仓位",
+   "boundary": "若提现真的被暂停、交易量与OI同步下滑、做市商实际撤离——而非同质化水军推文——则'先核实是FUD再行动'的节奏不成立：真危机里MM比谁都跑得快，核实窗口极短，且Perp DEX照抄CEX清算机制迟早出大问题（如ADL转嫁风险）",
+   "cite_keys": [
+    "agintender::#art-106-1",
+    "agintender::#t-03",
+    "agintender::#art-77-1"
+   ],
+   "cite_verified": true,
+   "built_at": 1796249714,
+   "card_version": "fe76adc72768"
+  },
+  {
+   "scope": "scene:crash",
+   "scenario": "crash",
+   "scenario_name": "黑天鹅闪崩",
+   "focus": null,
+   "trigger": "遇到「黑天鹅闪崩」这类事件",
+   "action": "实体黄金（金币优先）→配置5%–10%并持有；BTC（冷钱包储存）→配置5%–10%并冷储；SPX深度认沽→建立1%–2%长期仓位；VIX多头→建立1%–3%多头仓位",
+   "boundary": "若交易所过载或宕机，主动交易做法不成立：停止下单、撤单及跨平台恐慌抛售，待恢复后核实；具体价格与资金面阈值未提及。",
+   "cite_keys": [
+    "agintender::#art-114-1",
+    "agintender::#art-76-1",
+    "agintender::#art-22-1"
+   ],
+   "cite_verified": true,
+   "built_at": 1796247767,
+   "card_version": "9f745473ef8b"
+  },
+  {
+   "scope": "scene:breakout",
+   "scenario": "breakout",
+   "scenario_name": "主升浪启动",
+   "focus": null,
+   "trigger": "遇到「主升浪启动」这类事件",
+   "action": "流动性差的新币现货（ABC类）→持现货+多空双向对冲：稳定所空单全敞口、差流动性所多单约1/3敞口；A交易所（流动性好）空单→保留对冲敞口，盯爆仓难度；高NAV溢价杠杆标的（BNC类）→仅在加速段顺势持有，不追高溢价；现货深度不足资产的单边合约→回避",
+   "boundary": "对冲结构不成立于：被套保标的的预期收益不够高（[4]明确前提）；暴涨兑现后进入获利盘了结+宏观调整的回调段（如OKB冲$255.50后回落至$113-115区间）；现货池子被打穿拖垮标记价格触发连锁清算；平台陷入'无新币→无用户→无交易量'流动性枯竭。",
+   "cite_keys": [
+    "agintender::#art-35-1",
+    "agintender::#art-21-1",
+    "agintender::#art-117-1"
+   ],
+   "cite_verified": true,
+   "built_at": 1796247718,
+   "card_version": "47bf8faf189a"
+  },
+  {
+   "scope": "scene:depeg",
+   "scenario": "depeg",
+   "scenario_name": "稳定币脱锚",
+   "focus": null,
+   "trigger": "遇到「稳定币脱锚」这类事件",
+   "action": "脱锚稳定币（流动性型）→持有不恐慌抛售；现货杠杆做空→做空（如需对冲）；perp合约（薄池标的）→回避；高OI妖币→回避",
+   "boundary": "若链上池价与铸造赎回功能一并失守，则属储备金（抵押物）不足型脱锚——储备真被拿来用时信心即散，'等一等'的打法不成立；他早期也警示过Ethena可能是下一个UST（2024-04-02 #early-zone）",
+   "cite_keys": [
+    "agintender::#t-02",
+    "agintender::#art-33-1",
+    "agintender::#t-10"
+   ],
+   "cite_verified": true,
+   "built_at": 1796247619,
+   "card_version": "8729e19405c5"
+  },
+  {
+   "scope": "scene:liquidation",
+   "scenario": "liquidation",
+   "scenario_name": "插针与连环清算",
+   "focus": null,
+   "trigger": "遇到「插针与连环清算」这类事件",
+   "action": "高杠杆山寨多单→回避；ETH 及以 ETH 为 base 的山寨→回避抢反弹；妖币拉升后下砸（t+1 大额爆仓）→回避追多；套保/套利仓位→分散持有（1x 多账号）",
+   "boundary": "这套“插针导致连环清算”的推演建立在清算方式为全有或全无、且流动性不足的前提上；若交易所采用阶梯式清算、深度充足（流动性足），单笔大额市价平仓对盘口的冲击会明显降低，就不能一律按恐慌去推演。",
+   "cite_keys": [
+    "agintender::#t-02"
+   ],
+   "cite_verified": true,
+   "built_at": 1796217716,
+   "card_version": "6cfa24d32f5e"
+  },
+  {
+   "scope": "scene:liquidation",
+   "scenario": "liquidation",
+   "scenario_name": "插针与连环清算",
+   "focus": "WLFI",
+   "trigger": "遇到「插针与连环清算」，标的涉及 WLFI",
+   "action": "WLFI→回避高杠杆追多追空；WLFI→先降杠杆、必设止损；WLFI→妖币拉升后T+1减仓观察；WLFI→分散账户与保证金，避免被ADL",
+   "boundary": "若插针后盘口深度与标记价快速回贴现货、强平量不再放大，则“回避接刀”不成立；若针被证实另有隐情（非清算驱动），清算框架也失效，需按事件本身重判。",
+   "cite_keys": [
+    "agintender::#t-02"
+   ],
+   "cite_verified": true,
+   "built_at": 1796205094,
+   "card_version": "7784bb970a79"
+  }
+ ],
+ "built_at": 1796250314
+}

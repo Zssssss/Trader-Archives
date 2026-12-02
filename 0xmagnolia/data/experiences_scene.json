@@ -1,0 +1,24 @@
+{
+ "slug": "0xmagnolia",
+ "n": 1,
+ "notes": [
+  {
+   "scope": "scene:exchange",
+   "scenario": "exchange",
+   "scenario_name": "交易所暴雷",
+   "focus": null,
+   "trigger": "遇到「交易所暴雷」这类事件",
+   "action": "SOL→无强绑定时关注40～45区间；ETH→熊市回避；现金或U→保留为后手；BTC→38000附近观察筑底",
+   "boundary": "若SOL重演FTX时期的8U历史级跌幅，或FTX式强绑定重现，则“机构融资后下限不会太低”的框架失效；其余标的失效条件未提及。",
+   "cite_keys": [
+    "0xmagnolia::#t-14",
+    "0xmagnolia::#t-16",
+    "0xmagnolia::#t-15"
+   ],
+   "cite_verified": true,
+   "built_at": 1796248284,
+   "card_version": "7ac2fc833d6c"
+  }
+ ],
+ "built_at": 1796250313
+}

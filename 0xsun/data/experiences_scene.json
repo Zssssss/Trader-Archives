@@ -1,0 +1,56 @@
+{
+ "slug": "0xsun",
+ "n": 3,
+ "notes": [
+  {
+   "scope": "scene:crash",
+   "scenario": "crash",
+   "scenario_name": "黑天鹅闪崩",
+   "focus": null,
+   "trigger": "遇到「黑天鹅闪崩」这类事件",
+   "action": "对冲空单→闪崩当日平掉；脱锚资产/主流币（USDE、wbETH、bnSOL、主流）→错杀时买入；对冲多单（ETH/BNB多+山寨空）→陆续减仓至空仓防守；高倍杠杆做多山寨→回避",
+   "boundary": "失效条件：叙事不成立（马斯克新产品可能叫“Imagine”而非复活Vine，则Vine拉盘故事失效，价格从0.17跌到0.13）",
+   "cite_keys": [
+    "0xsun::MM-05",
+    "0xsun::#t-19",
+    "0xsun::#t-08"
+   ],
+   "cite_verified": true,
+   "built_at": 1796249607,
+   "card_version": "72c417da81b9"
+  },
+  {
+   "scope": "scene:etf",
+   "scenario": "etf",
+   "scenario_name": "ETF / 机构进场",
+   "focus": null,
+   "trigger": "遇到「ETF / 机构进场」这类事件",
+   "action": "BTC→不逆势做空；ETH→仅观察，不预判；Eigen→相对强势后择机；APT→继续观察，不追涨",
+   "boundary": "若ETF或机构利好未转化为价格持续相对强势，则不按资金流入逻辑追涨建仓；具体观察期与价格阈值未提及。",
+   "cite_keys": [
+    "0xsun::#t-06",
+    "0xsun::#t-08",
+    "0xsun::MM-05"
+   ],
+   "cite_verified": true,
+   "built_at": 1796249507,
+   "card_version": "b40141d60dcf"
+  },
+  {
+   "scope": "scene:liquidation",
+   "scenario": "liquidation",
+   "scenario_name": "插针与连环清算",
+   "focus": null,
+   "trigger": "遇到「插针与连环清算」这类事件",
+   "action": "Fartcoin（被攻击的Perp标的）→价格猛跌时追跌买入；同类型被操纵标的（XPL/ARC/JellyJelly等模式）→提前揣摩意图，配合地址监控择机跟随；非稳定币LP（如koge/zkj池）→回避",
+   "boundary": "若操纵者已成功提走利润，清算价上移触发强平（如XPL那次），追跌跟随的逻辑就变了；此外若操纵者被强平插针与库存出清同步完成，价格短暂偏离后可能无回归，需盯清算价0.21~0.22这类锚位是否被有效触发再决定。",
+   "cite_keys": [
+    "0xsun::#t-09"
+   ],
+   "cite_verified": true,
+   "built_at": 1796248368,
+   "card_version": "87def59808cb"
+  }
+ ],
+ "built_at": 1796250313
+}

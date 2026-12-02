@@ -1,0 +1,39 @@
+{
+ "slug": "coolish",
+ "n": 2,
+ "notes": [
+  {
+   "scope": "scene:liquidation",
+   "scenario": "liquidation",
+   "scenario_name": "插针与连环清算",
+   "focus": null,
+   "trigger": "遇到「插针与连环清算」这类事件",
+   "action": "SOL→大量资金以1500亿市值参照做空时，他警惕$150上方逼空，不把$150当安全底；BTC→遇到突破诱多诱空时，他先不追单，并检查挂单能否真实成交；链上资产持仓→他倾向先用流动性充足的合约对冲不便随时操作的部分持仓",
+   "boundary": "若单日波动可达数十U、救援筹码至少数月后才到，$150爆仓价不足以证明保证金充足，依赖该价位扛插针的做法不成立。",
+   "cite_keys": [
+    "coolish::MM-03",
+    "coolish::#t-08"
+   ],
+   "cite_verified": true,
+   "built_at": 1796248507,
+   "card_version": "52d01839a5c3"
+  },
+  {
+   "scope": "scene:breakout",
+   "scenario": "breakout",
+   "scenario_name": "主升浪启动",
+   "focus": null,
+   "trigger": "遇到「主升浪启动」这类事件",
+   "action": "BTC→顺势持有/重仓；BTC→阶梯分批止盈；BTC→日级多翻空反手",
+   "boundary": "不适用于突破尚未出现、仍处于震荡磨底的阶段；应先执行少交易、控磨损。具体突破阈值及仓位比例资料未给出。",
+   "cite_keys": [
+    "coolish::MM-02",
+    "coolish::MM-01"
+   ],
+   "cite_verified": true,
+   "built_at": 1796247497,
+   "card_version": "7ed376ff4fa8"
+  }
+ ],
+ "built_at": 1796250315
+}

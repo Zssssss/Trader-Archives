@@ -1,0 +1,92 @@
+{
+ "slug": "wallstreet0name",
+ "n": 5,
+ "notes": [
+  {
+   "scope": "scene:exchange",
+   "scenario": "exchange",
+   "scenario_name": "交易所暴雷",
+   "focus": null,
+   "trigger": "遇到「交易所暴雷」这类事件",
+   "action": "USDT→优先换USD并出金；USD→核实可提后经SWIFT转港卡；BTC→等待风险释放后再评估",
+   "boundary": "若目标平台已无法提现，或留存资金超过亏损承受能力，则趁可提现撤出、只放亏得起的钱不成立；价格与时间失效线未提及。",
+   "cite_keys": [
+    "wallstreet0name::#t-15",
+    "wallstreet0name::#art-12-0",
+    "wallstreet0name::MM-03"
+   ],
+   "cite_verified": true,
+   "built_at": 1796248956,
+   "card_version": "f8c5e6163b10"
+  },
+  {
+   "scope": "scene:breakout",
+   "scenario": "breakout",
+   "scenario_name": "主升浪启动",
+   "focus": null,
+   "trigger": "遇到「主升浪启动」这类事件",
+   "action": "紫光股份（仅作原片段案例）→若形成长期大区间突破则买入并持有；市场主线龙头（具体标的未提及）→右侧确认后重仓买入并持有；黄金（主升浪加速期）→不追跳空，等待回踩",
+   "boundary": "若向上突破后的回抽跌穿原震荡区间，则该突破走法失效，按他的框架转为“一卖”；片段未给出具体价格、时限或资金阈值。",
+   "cite_keys": [
+    "wallstreet0name::MM-02",
+    "wallstreet0name::MM-04",
+    "wallstreet0name::#t-04"
+   ],
+   "cite_verified": true,
+   "built_at": 1796248089,
+   "card_version": "c03332fe5069"
+  },
+  {
+   "scope": "scene:etf",
+   "scenario": "etf",
+   "scenario_name": "ETF / 机构进场",
+   "focus": null,
+   "trigger": "遇到「ETF / 机构进场」这类事件",
+   "action": "BTC现货→净流入确认后偏多；ETH→确认催化后偏多；SOL→现货ETF落地后偏多；UNI→机构消息后不追",
+   "boundary": "若BTC有效跌破≈80.8k，且再通胀或大冲突引发重新加息、QT，则2022式熊市边界成立；若长期ETF与机构资金持续流出、全球监管系统性打压、BTC安全性或共识严重受损，或高利率下储值溢价被证伪，则长期现货逻辑失效。",
+   "cite_keys": [
+    "wallstreet0name::#t-07",
+    "wallstreet0name::MM-04",
+    "wallstreet0name::#t-12"
+   ],
+   "cite_verified": true,
+   "built_at": 1796246898,
+   "card_version": "f995199cdb55"
+  },
+  {
+   "scope": "scene:liquidation",
+   "scenario": "liquidation",
+   "scenario_name": "插针与连环清算",
+   "focus": null,
+   "trigger": "遇到「插针与连环清算」这类事件",
+   "action": "比特币→日间距市价20%外、≤2倍挂单并带止损；睡前改用价格预警；山寨币→回避高杠杆；睡前取消挂单，改用价格预警；黄金白银→不碰币安金银合约；若试错仅用小钱",
+   "boundary": "仅对BTC，挂单距市价至少20%、杠杆不超2倍的边界才成立；山寨币不适用，金银仅限小钱试错。",
+   "cite_keys": [
+    "wallstreet0name::MM-02",
+    "wallstreet0name::#t-12",
+    "wallstreet0name::#t-13"
+   ],
+   "cite_verified": true,
+   "built_at": 1796246823,
+   "card_version": "8c379f411ef4"
+  },
+  {
+   "scope": "scene:macro",
+   "scenario": "macro",
+   "scenario_name": "宏观冲击（加息/数据超预期）",
+   "focus": null,
+   "trigger": "遇到「宏观冲击（加息/数据超预期）」这类事件",
+   "action": "黄金（纸黄金）→极致错杀价逢低做多；美股核心龙头→跌20-30%分批买入；比特币→观望为主；币安黄金白银合约→周末急拉时做空吃高费率",
+   "boundary": "跌了买和错杀买入的做法只在未发生金融危机时成立；他明确讲过只要没出现金融危机才这样操作，金融危机2000年一次、08年一次很难遇。若加息叠加日本突然加息、关税战把基本面打坏，下跌级别会扩大（他曾在类似情景用此判断下行不扩大）。价格上：美股核心标的跌幅远超20-30%常规回调且指数跌破30%仍不止跌，即进入危机级，此法失效；黄金端若数据日密集到连他都看不懂大周期，只降级做小级别，做不了就等。",
+   "cite_keys": [
+    "wallstreet0name::#art-02-0",
+    "wallstreet0name::#t-07",
+    "wallstreet0name::#t-06"
+   ],
+   "cite_verified": true,
+   "built_at": 1796246081,
+   "card_version": "165bbb9fdbc8"
+  }
+ ],
+ "built_at": 1796250319
+}

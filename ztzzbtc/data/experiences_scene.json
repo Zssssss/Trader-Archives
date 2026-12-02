@@ -1,0 +1,75 @@
+{
+ "slug": "ztzzbtc",
+ "n": 4,
+ "notes": [
+  {
+   "scope": "scene:depeg",
+   "scenario": "depeg",
+   "scenario_name": "稳定币脱锚",
+   "focus": null,
+   "trigger": "遇到「稳定币脱锚」这类事件",
+   "action": "脱锚稳定币（USDC）→折价分批买入；USDT交易对→暴跌时切换为交易通道；BTC→等前高巨量空头流动性测试后再动，带止损；山寨币→回避",
+   "boundary": "若无法列出该稳定币“不会归零”的具体理由，或该币交易对深度已不足以在恐慌中退出，则折价买入的做法不成立；价格未稳住（仍在下探）时不接。",
+   "cite_keys": [
+    "ztzzbtc::MM-03",
+    "ztzzbtc::#t-11",
+    "ztzzbtc::#t-08"
+   ],
+   "cite_verified": true,
+   "built_at": 1796250130,
+   "card_version": "14375c156c0c"
+  },
+  {
+   "scope": "scene:crash",
+   "scenario": "crash",
+   "scenario_name": "黑天鹅闪崩",
+   "focus": null,
+   "trigger": "遇到「黑天鹅闪崩」这类事件",
+   "action": "BTC→金字塔限价埋伏接针（做多）；SUI/XRP等高流动性大市值币→流动性枯竭后挂极限单承接；大盘追空/轻易做空→回避；小币、新币合约→回避",
+   "boundary": "若关键位跌破后久久不能尽快收回，被判定为现货买盘衰竭，则挂限价单接针做多的前提不成立，应放弃承接而不是继续往下加。",
+   "cite_keys": [
+    "ztzzbtc::MM-04",
+    "ztzzbtc::MM-02",
+    "ztzzbtc::#t-07"
+   ],
+   "cite_verified": true,
+   "built_at": 1796250121,
+   "card_version": "cbc57610a6eb"
+  },
+  {
+   "scope": "scene:etf",
+   "scenario": "etf",
+   "scenario_name": "ETF / 机构进场",
+   "focus": null,
+   "trigger": "遇到「ETF / 机构进场」这类事件",
+   "action": "大容量、能过 ETF 的资产→做多；有 ETF 预期的首批主流代币→中线分批建仓；小体量、流动性不充裕的小币→做空或回避；高 FDV 急速融资的机构叙事项目→回避",
+   "boundary": "若 ETF 资金是突然到来、底部洗盘不充分下的急速拉升，泡沫来得太快容易爆炸，此时追多大容量资产的做法不成立，需转为谨慎、等洗盘充分后再介入。",
+   "cite_keys": [
+    "ztzzbtc::#t-08",
+    "ztzzbtc::#t-05",
+    "ztzzbtc::#t-07"
+   ],
+   "cite_verified": true,
+   "built_at": 1796250106,
+   "card_version": "6760b4f0decf"
+  },
+  {
+   "scope": "scene:liquidation",
+   "scenario": "liquidation",
+   "scenario_name": "插针与连环清算",
+   "focus": null,
+   "trigger": "遇到「插针与连环清算」这类事件",
+   "action": "BTC→牛市回调挂支撑限价接针；极限低价山寨（如1元SUI、1.6的XRP类挂单位置）→金字塔限价单深水区埋伏；低流动性小币合约→回避不碰",
+   "boundary": "低仓位高倍杠杆多单仅在趋势尚未破坏的前提下持有，且止损设置很窄；一旦真的跌破，则改用现货金字塔限价单接货博反弹利润",
+   "cite_keys": [
+    "ztzzbtc::MM-03",
+    "ztzzbtc::MM-01",
+    "ztzzbtc::#t-02"
+   ],
+   "cite_verified": true,
+   "built_at": 1796247374,
+   "card_version": "92dad7a3f5fd"
+  }
+ ],
+ "built_at": 1796250320
+}

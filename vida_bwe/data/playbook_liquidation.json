@@ -1,0 +1,171 @@
+{
+ "schema": 3,
+ "version": "7ea981c58a39",
+ "as_of": null,
+ "focus": null,
+ "corpus": {
+  "n_docs": 1191,
+  "date_from": "2020-11-23",
+  "date_to": "2026-11-28"
+ },
+ "scenario": "liquidation",
+ "scenario_name": "插针与连环清算",
+ "slug": "vida_bwe",
+ "name": "Vida",
+ "handle": "@Vida_BWE",
+ "situation": [
+  {
+   "label": "市场本质",
+   "text": "插针是系统性踩踏：低流动性下跌触发USDE循环贷强平→脱锚→抵押能力下降→统一账户做市商连环爆仓→BNSOL/WBETH挂钩崩塌，小币出现极端价格（2025-10-11 #t-04）"
+  },
+  {
+   "label": "资金流向",
+   "text": "他靠提前满手现金在凌晨5:35极端插针瞬间砸2000万美元抄底；暴跌时稳定币因换USDT补保证金+做市商撤单出现不合理价差（2025-10-11 #camp-14、2025-02-03 #t-04）"
+  },
+  {
+   "label": "动手前核实",
+   "text": "先推演完整强平链条确认是系统性失灵而非单所问题；大资金只放币安，因其在极端清算后肯赔付、不回滚没收利润，其他CEX和DEX Perp做不到（2025-10-11 #t-03）"
+  }
+ ],
+ "watch": [
+  {
+   "item": "USDE脱锚价差",
+   "why": "脱锚是连环强平链条的传导起点，决定踩踏级别"
+  },
+  {
+   "item": "BWETH/BNSOL挂钩价",
+   "why": "earn资产挂钩崩塌时无人托底，出现折扣是抄底机会"
+  },
+  {
+   "item": "小币盘口极端价",
+   "why": "做市商统一账户爆仓的信号，8毫秒砸至0.001即此类"
+  },
+  {
+   "item": "FDUSD现货价差",
+   "why": "暴跌时补保证金需求令其出现可无风险套利的折价"
+  }
+ ],
+ "targets": [
+  {
+   "asset": "BTCUSDT（币安现货）",
+   "action": "极端插针瞬间现货买入",
+   "logic": "系统性踩踏砸出的极端价，满手现金时果断出击（2025-10-11 #camp-14）",
+   "priority": "高"
+  },
+  {
+   "asset": "折扣的BWETH/BNSOL",
+   "action": "大额抄底现货折扣",
+   "logic": "挂钩崩塌无人托底时的折扣，事后他确认靠此赚钱（2025-10-11 #t-03）",
+   "priority": "高"
+  },
+  {
+   "asset": "FDUSD",
+   "action": "暴跌折价时买入",
+   "logic": "补保证金+做市商撤单造成不合理价差，他视其为'100%安全'的抄底标的（2025-02-03 #t-04）",
+   "priority": "中"
+  },
+  {
+   "asset": "小交易所/DEX Perp上的同等操作",
+   "action": "回避",
+   "logic": "利润可能被'回滚''没收'，Hyperliquid XPL事件零赔付（2025-10-11 #t-03）",
+   "priority": "回避"
+  }
+ ],
+ "invalidation": {
+  "text": "止损条件：Supertrend 在 96k 是支撑，但跌到 92k 时支撑不成立，要退出",
+  "evidence": "（2025-11-21 #t-14）我应该设置一个\"条件不成立\"的止损，比如虽然Supertrend在96k是支撑，但跌到92k时就不成立了》要退出",
+  "verified": true,
+  "derived": true
+ },
+ "exp_refs": [],
+ "exp_candidates": [],
+ "gaps": "未提及：抄底后的止盈/兑现时机与节奏；具体止损条件或链条判断失败的应对；插针是否'足够极端'的量化标准；仓位上限规则（仅提及心理上不愿拿1000万刀赌博仓位）",
+ "evidence_count": 12,
+ "evidence": [
+  {
+   "date": "2025-10-11",
+   "anchor": "#camp-14",
+   "title": "[实盘K线战役 #camp-14] 2025.10.11 流动性大崩塌：2,000 万美元抄底赚 900 万 + ATOM 8 毫秒归零取证",
+   "text": "[TG 投机之路 · X 同步] 标的:BTCUSDT（币安现货日线） | 起始BTC=$112,774 | 结果:单役抄底盈利约 900 万美元（保留原始订单簿取证） | 市场环境:贸易摩擦升级引爆 USDE 循环贷与统一账户 BNSOL/WBETH 连锁强平，BTC 日线巨震、ATOM 现货在 8 毫秒内砸至 0.001。提前满手现金的 Vida 凌晨 5:35 果断砸出 2,000 万美元抄底，单役斩获约 900 万美元。 | 操作节点:2025-10-11 05:35 凌晨抄底 2,000 万美元@112774.5(+7d:-5.6%)(+30d:-7.1%)：极端插针瞬间果断买入 2,000 万美元，频道连发“发财了”；2025-10-11 15:21 解剖 USDE 循环贷踩踏@110644.4(+7d:-3.1%)(+30d:-4.2%)：第一时间推演 5 倍循环贷 → USDE 脱锚 → 统一账户做市商连环爆仓的完整链条；2025-10-11 22:…",
+   "score": 18.857
+  },
+  {
+   "date": "2025-10-11",
+   "anchor": "#kline-zone",
+   "title": "[大周期K线择时] 10.11抄底2000万 · 10.11 史诗流动性踩踏，抄底 2,000 万美元赚 900 万刀",
+   "text": "[X] 10.11 史诗流动性踩踏，抄底 2,000 万美元赚 900 万刀 | 当刻BTC=$112,774.50 后市验证(+7d:-5.6% / +30d:-7.1% / +90d:-19.2%) | 市场背景：USDE 循环贷连锁强平引发全市场史诗级插针暴跌。 | 原话：做多了2000万美元 说不出话了 赶快操作操他妈",
+   "score": 15.176
+  },
+  {
+   "date": "2025-10-11",
+   "anchor": "#t-04",
+   "title": "[X] #t-04 2.1 10.11 连环爆仓、异常大单与脱锚抄底实录 · USDE循环贷踩踏与连环爆仓复盘",
+   "text": "前段时间一个朋友告诉我“现在有一个稳赚不赔的套利机会，就是在币安交易所内做USDE循环贷，年化利率能做到26%左右。他认识的机构朋友用1亿USDT本金循环成5亿USDE在币安交易所内套利”\n而这次超大规模爆仓我猜测就是在低流动性的不利的市场大幅下跌场景情况下：USDE套利者的循环贷仓位被强平——〉带低USDE价格———》导致USDE作为统一账户抵押物的抵押能力下降——〉引发更多用USDE当保证金的做市商的头寸被强平——》引发BNSOL、WBETH这种earn资产也到了强平阈值———〉BNSOL、WBETH这种资产虽然抵押率高但其价值完全由盘口决定，而在当时条件下没有人去给他拖底维持挂钩———》引发价格崩塌、引发更多强平。\n可以猜到大概率一些做市商用的统一账户也爆仓了，所以才会有很多小币非常极端的价格。",
+   "score": 12.049
+  },
+  {
+   "date": "2024-08-05",
+   "anchor": "#t-04",
+   "title": "[X] #t-04 2.1 10.11 连环爆仓、异常大单与脱锚抄底实录 · 爆仓踩踏后的抄底实录",
+   "text": "longed 3m ETH, I believe the market is bottomed after a quick liquidation event.",
+   "score": 9.942
+  },
+  {
+   "date": "",
+   "anchor": "#t-04",
+   "title": "2.1 10.11 连环爆仓、异常大单与脱锚抄底实录（极端行情捕捉与重大战役复盘）",
+   "text": "市场先生隔三差五就会出现系统失灵。完整记录 10.11 流动性踩踏、BROCCOLI714 异常挂单、SVB USDC 与 USD1 周末脱锚等黑天鹅瞬间的盘口取证与果断出击。",
+   "score": 8.525
+  },
+  {
+   "date": "2023-10-30",
+   "anchor": "#t-03",
+   "title": "[X] #t-03 1.3 交易所撮合机制、做市商与风控博弈",
+   "text": "@Cryptookpas @MrMr1247 @bgopik_ @Glimmerycoin @TheVultureTrade @mexc_global @MEXC_CEO MEXC trade against the user, that’s a fact with obvious orderbook.\n“Abnormal trading activity” = profit too much and made the market making department loses money",
+   "score": 7.621
+  },
+  {
+   "date": "2025-02-03",
+   "anchor": "#t-04",
+   "title": "[知乎想法] #t-04 2.1 10.11 连环爆仓、异常大单与脱锚抄底实录 · 暴跌时抄底FDUSD的避险逻辑",
+   "text": "市场暴跌时100%安全能抄底的资产 | 就是FDUSD\n每次市场大跌时很多人需要换USDT补保证金+做市商撤单跑路降风险，所以FDUSD经常产生不合理的价差。\n我今天还有400万USDT放在现货账户里的子弹，在当时暴跌的时候都抄底了FDUSD成本价0.9931赚点零花钱。\n你问我为啥不当时都拿来抄底币？因为我胆子小，插针之后我在合约账户里开了550万刀仓位，再加仓现货的话心理上承受不住拿着1000万刀的赌博仓位的感觉。",
+   "score": 7.178
+  },
+  {
+   "date": "2025-10-11",
+   "anchor": "#t-03",
+   "title": "[X] #t-03 1.3 交易所撮合机制、做市商与风控博弈 · 交易所撮合风控与极端行情赔付",
+   "text": "我又要来给币安免费发广告了：大资金用币安就完事，没有任何一个Dex Perp会在这种极端行情下给你赔付，也没有任何其他一个CEX能在这种级别的清算后为自己用户赔付。\nHyperliquid前段时间XPL连环爆仓事件一个人都没赔付，留下一句“系统本来就这么设计的，是你们自己的问题”\n而像我和我朋友们今天的操作（大额抄底折扣BWETH、BNSOL赚钱）放到任何其他小交易所估计都会被“回滚”“利润没收”，但币安从来没有这么做过。",
+   "score": 6.733
+  },
+  {
+   "date": "2023-12-22",
+   "anchor": "#t-03",
+   "title": "[X] #t-03 1.3 交易所撮合机制、做市商与风控博弈 · 交易所风控与流动性陷阱",
+   "text": "If you check their order book you'll notice that their book is much thinner than other exchanges, even thicker than Binance. Those liquidities are forged, but you can actually get fill on that. However, if you profited too much from one position in a short period of time, you'll trigger the risk control & be banned from the trade & sometimes entire account'…",
+   "score": 6.592
+  },
+  {
+   "date": "2024-12-21",
+   "anchor": "#t-03",
+   "title": "[知乎想法] #t-03 1.3 交易所撮合机制、做市商与风控博弈 · 寻找去中心化交易所与自营做市机制中的漏洞",
+   "text": "如果我是一名野生quant | 如果我是一名技术高超的单兵quant\n我现在一定会去挖掘Hyperliquid上的套利机会（漏洞），懂的人知道我在说什么并且肯定会闷声发大财，这种自己做市的交易所一定会有某个机制可以薅钱。\n- 2022年FTX的otc desk取的是10秒内市场平均价格来报价，所以只要价格发生大幅波动就有延迟价差可以套利\n- 2022年FTX出现过强平引擎的漏洞，可以通过两个账户同时多空开仓，赚到强平补贴基金的钱\n- 2023年Mexc出现过资金费率结算漏洞，在一个币资金费率异常高的时候去开100倍杠杆做多空，等资金费率一结算，仓位会爆掉，但是收到的资金费率能高于爆仓成本\n- 2023年Mexc和某所都在搞超低费率和高超反佣的活动，可以通过做市策略刷量薅maker补贴这样的漏洞很多，我现在公布…",
+   "score": 6.454
+  },
+  {
+   "date": "2021-11-20",
+   "anchor": "#t-03",
+   "title": "[X] #t-03 1.3 交易所撮合机制、做市商与风控博弈 · FTX的流动性与撮合缺陷",
+   "text": "Love all the parts of FTX except the liquidity and availability of spot market.",
+   "score": 6.343
+  },
+  {
+   "date": "2022-05-19",
+   "anchor": "#t-03",
+   "title": "[X] #t-03 1.3 交易所撮合机制、做市商与风控博弈 · Coinbase上币效应的流动性差异",
+   "text": "Coinbase ngmi🤣\nCoinbase Listing Announcement = 5M volume on Binance.\n Coinbase Listing = 0.2M volume on Coinbase.",
+   "score": 6.333
+  }
+ ],
+ "built_at": 1796246984
+}
